@@ -15,7 +15,6 @@ const H = 520;
 
 /** Second glow colour per project (the first is the accent). */
 const GLOW2: Record<string, string> = {
-  vaultai: "#5EC8FF",
   orchestrix: "#22D3EE",
   "leftover-logic": "#FF7A1A",
   f1netuned: "#FF6A5E",
@@ -60,7 +59,6 @@ export default function ProjectCover({
   const a = project.accent;
   const b = project.accentTo ?? GLOW2[project.slug] ?? a;
   const ART: Record<string, (p: ArtProps) => ReactNode> = {
-    vaultai: Vault,
     orchestrix: Orchestrix,
     "leftover-logic": Leftover,
     f1netuned: Motorsports,
@@ -128,20 +126,6 @@ const Pool = ({ id, cx, cy, r, c, o = 0.35 }: { id: string; cx: number; cy: numb
 );
 
 /* ---------------------------------------------------------------- marks */
-
-/* VaultAI: a quiet orb with rings — listening */
-function Vault({ id, a, b }: ArtProps) {
-  return (
-    <g>
-      <Pool id={id} cx={400} cy={260} r={110} c={b} o={0.3} />
-      {[150, 118, 86].map((r, i) => (
-        <circle key={r} cx="400" cy="260" r={r} {...(i === 0 ? FAINT : HAIR)} strokeOpacity={i === 0 ? 1 : 0.6 + i * 0.2} />
-      ))}
-      <circle cx="400" cy="260" r="40" fill={a} opacity="0.35" />
-      <circle cx="400" cy="260" r="40" {...HAIR} stroke="rgba(255,255,255,0.5)" />
-    </g>
-  );
-}
 
 /* Orchestrix: three panels, gently offset */
 function Orchestrix({ id, a }: ArtProps) {

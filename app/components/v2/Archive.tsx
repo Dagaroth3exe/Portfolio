@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { projectArchive } from "../../lib/content";
+import { ARCHIVE_FLOWS } from "./ArchiveFlow";
 
 /** Past this many entries, collapse the rest behind "Show more". */
 const THRESHOLD = 6;
@@ -59,7 +60,36 @@ export default function Archive() {
                       </span>
                     </button>
                     {isOpen && (
-                      <p className="archive-in mt-3 max-w-3xl text-[var(--fg-2)] leading-relaxed">{p.description}</p>
+                      <div className="archive-in mt-3 flex flex-col gap-10 md:flex-row md:items-start">
+                        <div className="md:w-1/2">
+                          <p className="mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">{p.context}</p>
+                          <p className="mt-4 text-[var(--fg-2)] leading-relaxed">{p.description}</p>
+                          <p className="mt-5 text-[var(--fg)]">→ {p.outcome}</p>
+                          {p.tech.length > 0 && (
+                            <>
+                              <p className="mt-6 mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">Tech</p>
+                              <ul className="mt-2 flex flex-wrap gap-1.5">
+                                {p.tech.map((t) => (
+                                  <li key={t} className="border border-[var(--line-strong)] px-2 py-1 mono text-[10px] uppercase tracking-[0.06em] text-[var(--fg-2)]">
+                                    {t}
+                                  </li>
+                                ))}
+                              </ul>
+                            </>
+                          )}
+                        </div>
+                        {ARCHIVE_FLOWS[p.title] && (
+                          <div className="archive-flow aspect-[360/300] w-full md:w-1/2">
+                            <p className="mono text-[9.5px] uppercase tracking-[0.12em] text-[var(--muted)]">Simplified system flow</p>
+                            <div className="relative mt-2 h-[calc(100%-18px)] border border-[var(--line)] bg-[var(--bg-2)] p-4">
+                              {(() => {
+                                const Flow = ARCHIVE_FLOWS[p.title];
+                                return <Flow />;
+                              })()}
+                            </div>
+                          </div>
+                        )}
+                      </div>
                     )}
                   </li>
                 );

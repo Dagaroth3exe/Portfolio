@@ -253,71 +253,8 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "vaultai",
-    number: "03",
-    title: "VaultAI",
-    // Same blue → light blue as the product's command bar
-    titleAccent: { text: "AI", from: "#3D5BFF", to: "#5EC8FF" },
-    subtitle: "Voice & text assistant for a secure document vault",
-    // Blue → light blue, matching the product's command bar
-    accent: "#3D5BFF",
-    accentTo: "#5EC8FF",
-    featured: true,
-    context: "Internship project · DJT Corporations & Investments · Oct 2026",
-    domain: "AI · Voice · On-premise",
-    outcome: "say it in English, Hindi or Hinglish, and the vault does it",
-    was: "A secure document vault you could only operate screen by screen.",
-    became: "Typed or spoken commands that find, move, share and delete files under your own permissions.",
-    summary:
-      "An assistant inside the company's OTP-protected document vault. Employees type or speak a command in English, Hindi or Hinglish, and it finds, moves, renames, shares or deletes files, all under their own permissions and running fully on company hardware.",
-    challenge:
-      "The vault holds sensitive company documents. The assistant couldn't send anything to cloud AI, couldn't step around anyone's permissions, and couldn't change a file without the user seeing exactly what would happen first. It also had to understand Hindi and Hinglish, by voice, on a small on-premise model.",
-    build: [
-      "An agent on a local LLM (Qwen3-4B via Ollama) with tool calling turns everyday language into vault actions. Every action goes through the vault's own API as the logged-in user, so existing permissions and the audit trail apply unchanged.",
-      "Confirmation cards show exactly what will change before anything does. It handles multi-step commands, bulk moves, follow-ups (\"share it with Priya\") and the page you're on (\"move all the files here\"), with fuzzy matching so typos still work.",
-      "Voice: faster-whisper speech-to-text tuned against a benchmark I wrote (name accuracy 72% → 93% at ~0.25 s), Piper and Kokoro text-to-speech, and a \"Hey Vault\" wake word processed on our own server.",
-      "Each message's language is detected and the reply matches it. Hindi replies come from a hand-written phrase table, because the small model's own Hindi was poor.",
-      "Built to fail safely: time limits, retries, circuit breakers and fallbacks (a CPU speech model, a rule-based basic mode, silent replies if voice fails), plus 574 automated tests including 33 failure drills.",
-      "Deployed with Docker to QA, with the LLM on a shared NVIDIA DGX Spark. I diagnosed and fixed an out-of-memory crash caused by the model's default context size, and wrote the release guide and API contract for the frontend team.",
-    ],
-    features: [
-      "English, Hindi & Hinglish",
-      "Voice with a \"Hey Vault\" wake word",
-      "Confirm before anything changes",
-      "Multi-step & bulk commands",
-      "30-day \"recently deleted\" restore",
-      "Private activity history",
-      "Watch mode: actions replayed on screen",
-      "Fully on-premise, no cloud AI",
-    ],
-    metrics: [
-      { value: "99%", label: "command accuracy on a 99-command eval set, up from 96%" },
-      { value: "~1 sec", label: "from spoken command to result" },
-      { value: "574", label: "automated tests, including 33 failure drills" },
-      { value: "693/693", label: "requests succeeded in a 10-minute, 4-user load test" },
-    ],
-    tech: ["Python", "FastAPI", "Ollama (Qwen3-4B)", "faster-whisper", "Piper / Kokoro TTS", "MongoDB", "Docker", "NVIDIA DGX Spark", "pytest"],
-    sourceNote: "Internal company project, so the source isn't public.",
-    video: {
-      mp4: "/work/vaultai-demo.mp4",
-      webm: "/work/vaultai-demo.webm",
-      poster: "/work/vaultai-demo-poster.webp",
-      alt: "Screen recording of the Vault home screen: the VaultAI command bar switches to listening, animates while it hears a command, then returns to its suggestions.",
-      width: 1264,
-      height: 822,
-      caption: "The command bar wakes, listens, and settles back with suggested commands.",
-    },
-    image: {
-      src: "/work/vaultai-home.webp",
-      alt: "The DJT Vault home screen with the VaultAI command bar open and listening, above document and sharing summaries.",
-      width: 1263,
-      height: 928,
-      caption: "Vault home with the assistant listening. Speak or type a command into the bar.",
-    },
-  },
-  {
     slug: "orchestrix",
-    number: "04",
+    number: "03",
     title: "Orchestrix",
     subtitle: "Productivity hub",
     accent: "#176BFF",
@@ -340,7 +277,7 @@ export const projects: Project[] = [
   },
 ];
 
-export type ArchiveProject = { title: string; description: string };
+export type ArchiveProject = { title: string; context: string; outcome: string; description: string; tech: string[] };
 export type ArchiveCompany = { company: string; projects: ArchiveProject[] };
 
 /** Smaller, internal company work — one line to place it, then the full write-up on demand. */
@@ -349,14 +286,36 @@ export const projectArchive: ArchiveCompany[] = [
     company: "DJT Corporations & Investments",
     projects: [
       {
-        title: "MFI Assistant",
+        title: "VaultAI",
+        context: "Internship project · DJT Corporations & Investments · Oct 2026",
+        outcome: "say it in English, Hindi or Hinglish, and the vault does it",
         description:
-          "A self-service help backend for the company's Android microfinance app. Rural, mostly less-literate borrowers ask in Hindi or English about applying, paying EMIs, or their own loan, and get answers from real records through read-only, session-checked access. General questions (how to apply, who your field officer is, how to pay an EMI) live in MongoDB, written in everyday spoken Hindi (लोन, EMI, ब्रांच) as well as English. Personal answers (loan status, next EMI, recent payments) come from the real loan and collection records, with the customer identified only through the finance app's login session, checked read-only for being live, customer-type and unexpired. A QuerySense beta behind a Labs switch let borrowers record a voice question, transcribed with AI4Bharat IndicConformer, with an editable transcript and English translation shown before it's stored for developers to answer. Built into the company's FastAPI service layout with Docker, a health check, security headers, a request-size limit, a non-root container user and an audit log of every account lookup, and deployed to QA and production with the Android, backend and server teams. Python, FastAPI, MongoDB, AI4Bharat IndicConformer, Ollama (Qwen 2.5), Docker.",
+          "A voice and text assistant inside the company's OTP-protected document vault. Employees type or speak a command in English, Hindi or Hinglish, and it finds, moves, renames, shares or deletes files, all under their own permissions and running fully on company hardware. An agent on a local LLM (Qwen3-4B via Ollama) with tool calling turns everyday language into vault actions, with every action going through the vault's own API as the logged-in user so existing permissions and the audit trail apply unchanged. Confirmation cards show exactly what will change before anything does, and it handles multi-step commands, bulk moves and follow-ups (\"share it with Priya\") with fuzzy matching so typos still work. Voice runs on faster-whisper speech-to-text tuned against a benchmark I wrote (name accuracy 72% → 93%), Piper and Kokoro text-to-speech, and a \"Hey Vault\" wake word processed on our own server. Built to fail safely with time limits, retries, circuit breakers and fallbacks, backed by 574 automated tests including 33 failure drills, and deployed with Docker to QA with the LLM on a shared NVIDIA DGX Spark.",
+        tech: ["Python", "FastAPI", "Ollama (Qwen3-4B)", "faster-whisper", "Piper / Kokoro TTS", "MongoDB", "Docker", "NVIDIA DGX Spark", "pytest"],
       },
       {
-        title: "Face Attendance",
+        title: "Customer Support Chatbot",
+        context: "Internship project · DJT Corporations & Investments · 2026",
+        outcome: "refunds, cancellations and returns resolved end-to-end — with policy, not the LLM, deciding every money move",
         description:
-          "A face-recognition attendance system planned for the company's microfinance app. Attendance photos are taken on phones, often in poor light, with motion blur or other people in frame, so the system had to reject bad captures and pick the right face before attempting recognition. I added lighting validation and blur detection to reject poorly lit or blurry captures before recognition runs, multiple-face detection plus a primary-face tracker that reliably selects the right face when more than one person is in frame, and moved recognition from InsightFace's default Buffalo v1 model pack to its Antelope v2 pack for better accuracy. Tested and maintained locally with GPU acceleration in the QA environment. Python, InsightFace (Buffalo v1 → Antelope v2), computer vision, GPU.",
+          "An autonomous customer-support agent for an e-commerce/quick-commerce brand that resolves refunds, cancellations, returns and order queries end-to-end. A LangGraph state machine routes every turn through input guardrails (prompt-injection flags, PII redaction) and intent classification (a fast regex classifier first, LLM fallback only when unsure), then on to a safety, action, self-serve or wizard path. The LLM only proposes an action — a deterministic policy engine, not the LLM, adjudicates every money-moving decision on a DENY → HUMAN_REVIEW → NEEDS_VERIFICATION → AUTO_APPROVE ladder, with hard caps on refund amounts, eligibility windows, photo-proof requirements, and safety-intent overrides that always go to a human regardless of what the LLM proposes. A transparent risk/fraud scorer weighs RFM-style loyalty signals against fraud-linkage signals (shared addresses or payment instruments, repeated claims on the same SKU), with hard floors so loyalty can't fully mask abuse. Every human-review verdict auto-creates a pre-filled ticket, and every decision, turn and CSAT score is written to an audit trail independent of whether LLM tracing is enabled. A second, simpler read-only Shop Assistant pipeline handles product Q&A without touching the policy gate at all. Built channel-agnostic (WhatsApp, web, email and voice-style input normalised into one agent core), with an admin panel for live conversation viewing and a KPI engine for containment rate, escalation rate and autonomous-refund value.",
+        tech: ["Python", "FastAPI", "WebSockets", "LangChain / LangGraph", "Claude / Gemini / self-hosted vLLM", "MongoDB", "Postgres", "Redis", "Docker"],
+      },
+      {
+        title: "Microfinance Chatbot",
+        context: "Internship project · DJT Corporations & Investments · Sep–Oct 2026",
+        outcome: "loan and EMI answers in everyday Hindi, from live records",
+        description:
+          "A self-service help backend for the company's Android microfinance app. Rural, mostly less-literate borrowers ask in Hindi or English about applying, paying EMIs, or their own loan, and get answers from real records through read-only, session-checked access. General questions (how to apply, who your field officer is, how to pay an EMI) live in MongoDB, written in everyday spoken Hindi (लोन, EMI, ब्रांच) as well as English. Personal answers (loan status, next EMI, recent payments) come from the real loan and collection records, with the customer identified only through the finance app's login session, checked read-only for being live, customer-type and unexpired. A QuerySense beta behind a Labs switch let borrowers record a voice question, transcribed with AI4Bharat IndicConformer, with an editable transcript and English translation shown before it's stored for developers to answer. Built into the company's FastAPI service layout with Docker, a health check, security headers, a request-size limit, a non-root container user and an audit log of every account lookup, and deployed to QA and production with the Android, backend and server teams.",
+        tech: ["Python", "FastAPI", "MongoDB", "AI4Bharat IndicConformer", "Ollama (Qwen 2.5)", "Docker"],
+      },
+      {
+        title: "Face Attendance System",
+        context: "Internship project · DJT Corporations & Investments · 2026",
+        outcome: "better face checks before anyone is marked present",
+        description:
+          "A face-recognition attendance system planned for the company's microfinance app. Attendance photos are taken on phones, often in poor light, with motion blur or other people in frame, so the system had to reject bad captures and pick the right face before attempting recognition. I added lighting validation and blur detection to reject poorly lit or blurry captures before recognition runs, multiple-face detection plus a primary-face tracker that reliably selects the right face when more than one person is in frame, and moved recognition from InsightFace's default Buffalo v1 model pack to its Antelope v2 pack for better accuracy. Tested and maintained locally with GPU acceleration in the QA environment.",
+        tech: ["Python", "InsightFace (Buffalo v1 → Antelope v2)", "Computer vision", "GPU"],
       },
     ],
   },
@@ -393,7 +352,6 @@ export const experience: Stint[] = [
     ],
     stack: ["Python", "FastAPI", "MongoDB", "Docker", "Ollama (Qwen3-4B, Qwen 2.5)", "Gemini", "faster-whisper", "IndicConformer", "Piper / Kokoro TTS", "n8n", "NVIDIA DGX Spark"],
     explored: ["LLM fine-tuning", "Model soups", "Indic speech models"],
-    caseStudy: "vaultai",
   },
   {
     company: "First Feather",
