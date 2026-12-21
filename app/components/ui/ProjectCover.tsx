@@ -16,11 +16,9 @@ const H = 520;
 /** Second glow colour per project (the first is the accent). */
 const GLOW2: Record<string, string> = {
   vaultai: "#5EC8FF",
-  "microfinance-assistant": "#2F6BFF",
-  "face-attendance": "#FF5EA8",
   orchestrix: "#22D3EE",
-  earthfirst: "#22C3B5",
   "leftover-logic": "#FF7A1A",
+  f1netuned: "#FF6A5E",
 };
 
 export default function ProjectCover({
@@ -63,11 +61,9 @@ export default function ProjectCover({
   const b = project.accentTo ?? GLOW2[project.slug] ?? a;
   const ART: Record<string, (p: ArtProps) => ReactNode> = {
     vaultai: Vault,
-    "microfinance-assistant": Mfi,
-    "face-attendance": Face,
     orchestrix: Orchestrix,
-    earthfirst: EarthFirst,
     "leftover-logic": Leftover,
+    f1netuned: Motorsports,
   };
   const Art = ART[project.slug];
 
@@ -147,35 +143,6 @@ function Vault({ id, a, b }: ArtProps) {
   );
 }
 
-/* MFI Assistant: two overlapping conversation shapes */
-function Mfi({ id, a }: ArtProps) {
-  return (
-    <g>
-      <Pool id={id} cx={430} cy={250} r={120} c={a} o={0.22} />
-      <path d="M300 180 h170 a28 28 0 0 1 28 28 v74 a28 28 0 0 1 -28 28 h-120 l-34 30 v-30 h-16 a28 28 0 0 1 -28 -28 v-74 a28 28 0 0 1 28 -28 z" {...HAIR} />
-      <path d="M380 250 h150 a26 26 0 0 1 26 26 v62 a26 26 0 0 1 -26 26 h-14 v28 l-32 -28 h-104 a26 26 0 0 1 -26 -26 v-62 a26 26 0 0 1 26 -26 z" fill={a} fillOpacity="0.16" stroke={a} strokeOpacity="0.8" strokeWidth="1.25" />
-      <circle cx="440" cy="306" r="3.5" fill={a} />
-      <circle cx="456" cy="306" r="3.5" fill={a} opacity="0.7" />
-      <circle cx="472" cy="306" r="3.5" fill={a} opacity="0.45" />
-    </g>
-  );
-}
-
-/* Face Attendance: an oval, framed */
-function Face({ id, a }: ArtProps) {
-  return (
-    <g>
-      <Pool id={id} cx={400} cy={250} r={110} c={a} o={0.25} />
-      <ellipse cx="400" cy="250" rx="78" ry="100" {...HAIR} />
-      <ellipse cx="400" cy="250" rx="112" ry="138" {...FAINT} />
-      <g stroke={a} strokeWidth="1.5" fill="none" strokeLinecap="round">
-        <path d="M300 160 v-30 h30 M500 160 v-30 h-30 M300 340 v30 h30 M500 340 v30 h-30" />
-      </g>
-      <line x1="322" y1="250" x2="478" y2="250" stroke={a} strokeOpacity="0.5" strokeWidth="1" />
-    </g>
-  );
-}
-
 /* Orchestrix: three panels, gently offset */
 function Orchestrix({ id, a }: ArtProps) {
   return (
@@ -185,19 +152,6 @@ function Orchestrix({ id, a }: ArtProps) {
       <rect x="310" y="190" width="200" height="140" rx="14" {...HAIR} />
       <rect x="350" y="230" width="200" height="140" rx="14" fill={a} fillOpacity="0.14" stroke={a} strokeOpacity="0.8" strokeWidth="1.25" />
       <circle cx="510" cy="270" r="16" {...HAIR} stroke={a} />
-    </g>
-  );
-}
-
-/* EarthFirst: a single sprout */
-function EarthFirst({ id, a }: ArtProps) {
-  return (
-    <g>
-      <Pool id={id} cx={400} cy={260} r={110} c={a} o={0.22} />
-      <path d="M400 380 C 400 320, 400 280, 400 230" {...HAIR} />
-      <path d="M400 268 C 360 268, 330 240, 326 196 C 370 196, 398 222, 400 268 Z" fill={a} fillOpacity="0.16" stroke={a} strokeOpacity="0.85" strokeWidth="1.25" />
-      <path d="M400 236 C 436 236, 466 210, 470 170 C 430 170, 402 194, 400 236 Z" {...HAIR} />
-      <path d="M300 380 Q 400 360 500 380" {...FAINT} />
     </g>
   );
 }
@@ -212,6 +166,31 @@ function Leftover({ id, a }: ArtProps) {
       <circle cx="350" cy="200" r="18" {...HAIR} />
       <circle cx="400" cy="178" r="22" {...HAIR} />
       <circle cx="452" cy="204" r="15" {...FAINT} />
+    </g>
+  );
+}
+
+/* 8-bit Motorsports: a chequered flag on a pole */
+function Motorsports({ id, a }: ArtProps) {
+  const cols = 6;
+  const rows = 4;
+  const cellW = 160 / cols;
+  const cellH = 100 / rows;
+  const cells: ReactNode[] = [];
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      if ((r + c) % 2 === 0) continue;
+      cells.push(
+        <rect key={`${r}-${c}`} x={300 + c * cellW} y={170 + r * cellH} width={cellW} height={cellH} fill="rgba(245,247,250,0.55)" />
+      );
+    }
+  }
+  return (
+    <g>
+      <Pool id={id} cx={400} cy={260} r={120} c={a} o={0.22} />
+      <line x1="300" y1="150" x2="300" y2="390" {...HAIR} />
+      <rect x="300" y="170" width="160" height="100" fill="none" stroke={a} strokeOpacity="0.85" strokeWidth="1.25" vectorEffect="non-scaling-stroke" />
+      {cells}
     </g>
   );
 }

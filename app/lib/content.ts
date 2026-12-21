@@ -55,10 +55,10 @@ export const thesis = {
   title: "I make AI work where it's hard: on-premise, multilingual, in production.",
   body: [
     "Most of my recent work runs on company hardware, with no cloud AI and no data leaving the network. That means small local models (Qwen via Ollama), tool calling instead of free-form chat, and evaluation sets, fallbacks and load tests so the system holds up when people actually use it.",
-    "At DJT that covered language, voice and vision: VaultAI, a voice and text agent for a secure document vault; a Hindi/English assistant that answers rural borrowers' loan questions from live records; a face-attendance system for a microfinance app; fine-tuning experiments with model soups; and a support chatbot moved from regex to a hybrid intent + LLM model. I can build the interface too, but the model behind it is where I spend my time.",
+    "At DJT that covered language and vision: VaultAI, a voice and text agent for a secure document vault; fine-tuning experiments with model soups; and a support chatbot moved from regex to a hybrid intent + LLM model. I can build the interface too, but the model behind it is where I spend my time.",
   ],
   stats: [
-    { value: "5", caption: "AI systems built or improved in one internship: agents, voice, vision, fine-tuning" },
+    { value: "3", caption: "AI systems built or improved in one internship: agents, voice, fine-tuning" },
     { value: "3", caption: "languages in my voice pipelines: English, Hindi and Hinglish" },
     { value: "99%", caption: "command accuracy on VaultAI's 99-command evaluation set" },
   ],
@@ -173,9 +173,54 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "f1netuned",
+    number: "01",
+    title: "8-bit Motorsports",
+    subtitle: "A fine-tuned F1 trivia model, behind an 8-bit motorsport site",
+    accent: "#E10600",
+    domain: "AI · LLM fine-tuning · Web",
+    outcome: "a 1.5B model that answers F1 stats precisely instead of guessing",
+    was: "A small open-source model with no reliable memory of Formula 1 history, prone to confidently guessing wrong.",
+    became: "A LoRA-fine-tuned Qwen2.5-1.5B plus a hybrid-retrieval layer, shipped inside a full pixel-art F1 dashboard.",
+    summary:
+      "A personal research project: fine-tune a small open model on Formula 1 stats with LoRA/QLoRA, pair it with a hybrid BM25 + embedding retrieval layer, and ship the whole thing as \"8-bit Motorsports\" — a pixel-art site with live standings, driver and team cards, story-driven rivalries and a reaction-time mini-game.",
+    challenge:
+      "A 1.5B model has no reliable recall of niche F1 stats — who won a specific Grand Prix, a driver's career win count — and fills the gap with a confident wrong answer instead of admitting it doesn't know. The fix had to run on a single consumer GPU, answer fast enough for interactive chat, and be checked against real data rather than judged by eye.",
+    build: [
+      "Built a compact F1 Q&A dataset from the TracingInsights F1 stats bundle (F1DB, CC BY 4.0): every season's champions, title-holding drivers and constructors, circuits and races since a configurable cutoff year.",
+      "Fine-tuned Qwen2.5-1.5B-Instruct with LoRA/QLoRA (4-bit or 8-bit quantisation) through a CLI runner that can mix several datasets into one run or keep training an existing adapter.",
+      "A hybrid-retrieval layer (BM25 keyword search plus embedding similarity, merged by reciprocal-rank fusion) feeds numbered facts into the prompt, so answers come from retrieved data instead of the model's memory.",
+      "An exact-match evaluation harness runs held-out question/answer pairs through the fine-tuned adapter in batches, reporting accuracy and logging every miss for inspection.",
+      "Shipped as \"8-bit Motorsports\": a FastAPI backend serving live standings, pixel-art driver and constructor cards for every F1 season since 1950, story-mode rivalry pages (Hamilton vs. Verstappen, 2021) and a start-lights reaction-time game.",
+      "Deployed to Vercel with a scheduled weekly data refresh; the fine-tuned chat assistant runs locally against a GPU, since Vercel has none to host the model, so the public site serves the dashboard and retrieval search without it.",
+    ],
+    features: [
+      "LoRA / QLoRA fine-tuning",
+      "Hybrid BM25 + embedding RAG",
+      "Exact-match eval harness",
+      "8-bit pixel-art dashboard",
+      "Live standings & driver cards",
+      "Story-mode rivalries",
+      "Start-lights reaction game",
+      "Weekly data refresh",
+    ],
+    tech: ["Python", "PyTorch", "Transformers", "PEFT (LoRA / QLoRA)", "Qwen2.5-1.5B-Instruct", "FastAPI", "JavaScript", "Docker", "Vercel"],
+    github: "https://github.com/Dagaroth3exe/F1netuned",
+    live: "https://8bit-f1.vercel.app",
+    video: {
+      mp4: "/work/f1netuned-demo.mp4",
+      webm: "/work/f1netuned-demo.webm",
+      poster: "/work/f1netuned-demo-poster.webp",
+      alt: "Screen recording of 8-bit Motorsports: the pixel-art home dashboard with live standings, the full grid of driver cards, the team page, and the Lights Out reaction-time game.",
+      width: 1280,
+      height: 800,
+      caption: "Live standings, pixel-art driver cards, and a start-lights reaction game.",
+    },
+  },
+  {
     slug: "leftover-logic",
     featured: true,
-    number: "01",
+    number: "02",
     title: "Leftover Logic",
     subtitle: "AI smart pantry",
     accent: "#FFD21F",
@@ -208,7 +253,7 @@ export const projects: Project[] = [
   },
   {
     slug: "vaultai",
-    number: "02",
+    number: "03",
     title: "VaultAI",
     // Same blue → light blue as the product's command bar
     titleAccent: { text: "AI", from: "#3D5BFF", to: "#5EC8FF" },
@@ -270,76 +315,8 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "microfinance-assistant",
-    number: "03",
-    title: "MFI Assistant",
-    subtitle: "Bilingual AI help for a microfinance lending app",
-    accent: "#22C3B5",
-    context: "Internship project · DJT Corporations & Investments · Sep–Oct 2026",
-    domain: "AI · FinTech · Hindi/English",
-    outcome: "loan and EMI answers in everyday Hindi, from live records",
-    was: "A microfinance lending app with no self-service help for its borrowers.",
-    became: "A Hindi/English help section that answers general and personal loan questions from real records.",
-    summary:
-      "A self-service help backend for the company's Android microfinance app. Rural, mostly less-literate borrowers ask in Hindi or English about applying, paying EMIs, or their own loan, and get answers from real records through read-only, session-checked access.",
-    challenge:
-      "The users are rural borrowers in joint-liability lending groups, many less literate, so answers had to be in everyday spoken Hindi rather than formal Hindi. Personal answers touch live loan data, so the service could never trust a request to say who the customer is, and could never write to the production database.",
-    build: [
-      "General questions (how to apply, who your field officer is, how to pay an EMI) live in MongoDB, written in everyday spoken Hindi (लोन, EMI, ब्रांच) as well as English.",
-      "Personal answers (loan status, next EMI, recent payments) come from the real loan and collection records. The customer is identified only through the finance app's login session, checked read-only for being live, customer-type and unexpired.",
-      "QuerySense (beta): borrowers record a voice question, AI4Bharat IndicConformer transcribes it, the transcript can be edited with an English translation shown, and questions are stored for developers to answer. It sits behind a switch in a Labs section.",
-      "An earlier \"Ask AI\" prototype ran a local Qwen 2.5 model through Ollama before the product moved to curated answers.",
-      "Built into the company's FastAPI service layout with Docker, a health check, security headers, a request-size limit, a non-root container user and an audit log of every account lookup.",
-      "Deployed to QA and production with the Android, backend and server teams, with tests for session handling and customer data isolation.",
-    ],
-    features: [
-      "Hindi & English",
-      "Everyday spoken Hindi",
-      "Live loan & EMI answers",
-      "Session-checked, read-only data",
-      "Audit log of every lookup",
-      "Voice questions (IndicConformer, beta)",
-      "Dockerised FastAPI service",
-      "QA + production deployment",
-    ],
-    tech: ["Python", "FastAPI", "MongoDB", "AI4Bharat IndicConformer", "Ollama (Qwen 2.5)", "Docker"],
-    sourceNote: "Internal company project, so the source isn't public.",
-  },
-  {
-    slug: "face-attendance",
-    number: "04",
-    title: "Face Attendance",
-    subtitle: "Computer vision attendance for a microfinance app",
-    accent: "#B57BFF",
-    context: "Internship project · DJT Corporations & Investments · 2026",
-    domain: "AI · Computer vision",
-    outcome: "better face checks before anyone is marked present",
-    was: "A face-attendance system that needed fixing before it could ship in the microfinance app.",
-    became: "Lighting, blur and multi-face checks, a primary-face tracker and a more accurate recognition model.",
-    summary:
-      "A face-recognition attendance system planned for the company's microfinance app. I analysed, fixed and maintained it, added image-quality checks and a primary-face tracker, and moved it to a more accurate recognition model.",
-    challenge:
-      "Attendance photos are taken on phones, often in poor light, with motion blur or other people in frame. The system had to reject bad captures and pick the right face before attempting recognition.",
-    build: [
-      "Lighting validation and blur detection reject captures that are too poorly lit or too blurry before recognition runs.",
-      "Multiple-face detection, plus a primary-face tracker that reliably selects the right face when more than one person is in frame.",
-      "Replaced the default Buffalo v1 recognition model with Antelope v2 for better recognition accuracy.",
-      "Tested and maintained locally with GPU acceleration in the QA environment.",
-    ],
-    features: [
-      "Lighting validation",
-      "Blur detection",
-      "Multiple-face detection",
-      "Primary-face tracker",
-      "Antelope v2 recognition",
-      "GPU-accelerated testing",
-    ],
-    tech: ["Python", "Computer vision", "Face recognition (Antelope v2)", "GPU"],
-    sourceNote: "Internal company project, so the source isn't public.",
-  },
-  {
     slug: "orchestrix",
-    number: "05",
+    number: "04",
     title: "Orchestrix",
     subtitle: "Productivity hub",
     accent: "#176BFF",
@@ -359,29 +336,6 @@ export const projects: Project[] = [
     features: ["Integrated notes", "Task management", "Pomodoro timer", "Alerts", "Email + OAuth auth", "Real-time dashboard"],
     tech: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS", "shadcn/ui", "Framer Motion"],
     github: "https://github.com/Dagaroth3exe/Orchestrix",
-  },
-  {
-    slug: "earthfirst",
-    number: "06",
-    title: "EarthFirst",
-    subtitle: "Tree-planting mobile app",
-    accent: "#2BD47D",
-    domain: "Mobile · Android + iOS",
-    outcome: "planting as a habit, not a one-off event",
-    was: "Planting drives that spike with sign-ups, then go quiet.",
-    became: "Buddies, a sapling journal and leaderboards that bring people back.",
-    summary:
-      "A cross-platform app that turns tree-planting from a one-off event into a habit — with buddies, a sapling journal and leaderboards.",
-    challenge:
-      "Environmental drives get a burst of sign-ups and then go quiet. The app needed to make planting social and trackable, so people come back after the first sapling.",
-    build: [
-      "React Native and TypeScript codebase shipping to Android and iOS, with React Navigation for the app structure.",
-      "Firebase Auth and real-time synchronisation for live event discovery.",
-      "Tree Buddy matching, a sapling-tracking journal and gamified leaderboards to drive repeat engagement.",
-    ],
-    features: ["Firebase Auth", "Live event discovery", "Tree Buddy matching", "Sapling journal", "Leaderboards"],
-    tech: ["React Native", "Firebase", "TypeScript", "React Navigation"],
-    github: "https://github.com/Dagaroth3exe/earth-first-1",
   },
 ];
 
@@ -411,14 +365,11 @@ export const experience: Stint[] = [
       "Built on-premise AI across language, voice and vision, from research prototypes to QA and production deployments on company hardware.",
     highlights: [
       "VaultAI: a voice and text agent for a secure document vault, on a local Qwen3-4B with tool calling. 99% command accuracy on a 99-command eval set; deployed to QA",
-      "Microfinance assistant: Hindi/English self-service for rural borrowers, answering loan and EMI questions from live records through read-only, session-checked access; deployed to QA and production",
-      "QuerySense (beta): spoken questions in Hindi, transcribed with AI4Bharat IndicConformer",
-      "Computer vision: improved a face-attendance system for the microfinance app with lighting, blur and multi-face checks, a primary-face tracker, and a move from Buffalo v1 to Antelope v2 for better recognition",
       "Model soups R&D: fine-tuned an open-source model under several configurations to build souped variants for local use cases",
       "Support chatbot: moved an e-commerce bot from intent/regex to a hybrid intent + LLM model, with an n8n QA loop where Gemini grades responses",
     ],
-    stack: ["Python", "FastAPI", "MongoDB", "Docker", "Ollama (Qwen3-4B, Qwen 2.5)", "Gemini", "faster-whisper", "IndicConformer", "Piper / Kokoro TTS", "Antelope v2", "n8n", "NVIDIA DGX Spark"],
-    explored: ["LLM fine-tuning", "Model soups", "Indic speech models", "Face recognition models"],
+    stack: ["Python", "FastAPI", "MongoDB", "Docker", "Ollama (Qwen3-4B, Qwen 2.5)", "Gemini", "faster-whisper", "IndicConformer", "Piper / Kokoro TTS", "n8n", "NVIDIA DGX Spark"],
+    explored: ["LLM fine-tuning", "Model soups", "Indic speech models"],
     caseStudy: "vaultai",
   },
   {
@@ -463,19 +414,15 @@ export const education = {
 export const faq: { q: string; a: string }[] = [
   {
     q: "What do you actually do?",
-    a: "I'm an AI engineer. I build LLM agents that call tools, voice assistants that work in Hindi, Hinglish and English, and computer vision for face recognition, and I run them on-premise with evals and fallbacks so they hold up in production. I can build the interface too when a project needs it.",
+    a: "I'm an AI engineer. I build LLM agents that call tools and voice assistants that work in Hindi, Hinglish and English, and I run them on-premise with evals and fallbacks so they hold up in production. I can build the interface too when a project needs it.",
   },
   {
     q: "What have you been working on most recently?",
-    a: "An AI internship at DJT Corporations & Investments. The biggest piece was VaultAI, a voice and text agent for the company's secure document vault. I also built a Hindi/English assistant for a microfinance app that answers borrowers' loan and EMI questions from live records, improved a face-attendance system, ran fine-tuning experiments with model soups, and moved a support chatbot to a hybrid intent + LLM model.",
+    a: "An AI internship at DJT Corporations & Investments. The biggest piece was VaultAI, a voice and text agent for the company's secure document vault. I also ran fine-tuning experiments with model soups, and moved a support chatbot to a hybrid intent + LLM model.",
   },
   {
     q: "Which models have you worked with?",
-    a: "Qwen3-4B and Qwen 2.5 through Ollama for local LLMs, and Gemini for grading chatbot responses. For speech: faster-whisper and AI4Bharat IndicConformer for speech-to-text, and Piper and Kokoro for text-to-speech. For vision: the Antelope v2 face-recognition model, which replaced Buffalo v1. I also fine-tuned an open-source model to build souped variants.",
-  },
-  {
-    q: "Have you worked with computer vision?",
-    a: "Yes. I maintained and improved a face-attendance system for a microfinance app: lighting validation, blur detection, multiple-face detection, a primary-face tracker to pick the right person, and a model switch to Antelope v2 for better recognition accuracy, tested on GPU in QA.",
+    a: "Qwen3-4B and Qwen 2.5 through Ollama for local LLMs, and Gemini for grading chatbot responses. For speech: faster-whisper and AI4Bharat IndicConformer for speech-to-text, and Piper and Kokoro for text-to-speech. I also fine-tuned an open-source model to build souped variants.",
   },
   {
     q: "What's a model soup?",

@@ -1,0 +1,65 @@
+"use client";
+
+import { useRef } from "react";
+import type { Project } from "../../lib/content";
+import ProjectCover from "../ui/ProjectCover";
+
+/**
+ * Projects as a stacked column of flat file rows. Every project is always
+ * fully visible, one above the next — nothing overlaps or hides behind
+ * another row. Click (or ↑ ↓) to pick the active one, which opens beside it.
+ */
+export default function FileRow({
+  items,
+  active,
+  onChange,
+}: {
+  items: Project[];
+  active: number;
+  onChange: (i: number) => void;
+}) {
+  const list = useRef<HTMLDivElement>(null);
+  const n = items.length;
+
+  const onKey = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      const next = (active + (e.key === "ArrowDown" ? 1 : -1) + n) % n;
+      onChange(next);
+      list.current?.querySelectorAll<HTMLButtonElement>(".file-tab")[next]?.focus();
+    }
+  };
+
+  return (
+    <div
+      ref={list}
+      className="file-row"
+      onKeyDown={onKey}
+      role="listbox"
+      aria-label="Projects"
+      aria-orientation="vertical"
+    >
+      {items.map((p, i) => (
+        <button
+          key={p.slug}
+          type="button"
+          role="option"
+          aria-selected={i === active}
+          aria-label={`${p.number} ${p.title} — ${p.subtitle}`}
+          className={`file-tab ${i === active ? "is-active" : ""}`}
+          onClick={() => onChange(i)}
+        >
+          {/* Always the project's own mark on black, not a shrunk screenshot. */}
+          <span className="file-tab-cover">
+            <ProjectCover project={p} art className="h-full w-full" />
+          </span>
+          <span className="file-tab-body">
+            <span className="file-tab-num">FILE {p.number}</span>
+            <span className="file-tab-title">{p.title}</span>
+            <span className="file-tab-sub truncate">{p.subtitle}</span>
+          </span>
+        </button>
+      ))}
+    </div>
+  );
+}
