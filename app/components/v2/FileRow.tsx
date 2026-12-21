@@ -45,7 +45,7 @@ export default function FileRow({
           type="button"
           role="option"
           aria-selected={i === active}
-          aria-label={`${p.number} ${p.title} — ${p.subtitle}`}
+          aria-label={`${p.number} ${p.title} — ${p.subtitle}${p.live ? ", live" : ""}`}
           className={`file-tab ${i === active ? "is-active" : ""}`}
           onClick={() => onChange(i)}
         >
@@ -54,7 +54,14 @@ export default function FileRow({
             <ProjectCover project={p} art className="h-full w-full" />
           </span>
           <span className="file-tab-body">
-            <span className="file-tab-num">FILE {p.number}</span>
+            <span className="file-tab-num">
+              FILE {p.number}
+              {p.live && (
+                <span className="file-tab-live-dot">
+                  <span className="size-1 rounded-full bg-[#E21B2D] animate-pulse" aria-hidden="true" /> Live
+                </span>
+              )}
+            </span>
             <span className="file-tab-title">{p.title}</span>
             <span className="file-tab-sub truncate">{p.subtitle}</span>
           </span>

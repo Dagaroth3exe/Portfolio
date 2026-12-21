@@ -75,23 +75,11 @@ export default function ExperienceLog() {
 
         {/* ---- Timeline ---- */}
         <div ref={axis} className={`exp-axis relative mt-16 border border-[var(--line-strong)] px-4 pb-6 pt-10 md:px-8 ${on ? "is-on" : ""}`}>
-          <Corners />
           <p className="absolute left-4 top-3 mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)] md:left-8">
-            T-axis · {years[0]} → {years[years.length - 1]} · 1 tick = 1 quarter
+            T-axis · {years[0]} → {years[years.length - 1]}
           </p>
 
           <div className="relative">
-            {/* Year gridlines + quarter ticks */}
-            <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-              {Array.from({ length: total / 3 + 1 }, (_, q) => (
-                <span
-                  key={q}
-                  className={`absolute top-0 bottom-0 w-px ${q % 4 === 0 ? "bg-[var(--line-strong)]" : "bg-[var(--line)]"}`}
-                  style={{ left: `${(q * 3 * 100) / total}%` }}
-                />
-              ))}
-            </div>
-
             <ul className="relative space-y-5 py-4">
               {lanes.map((l, i) => {
                 const left = pct(l.start);
@@ -111,9 +99,6 @@ export default function ExperienceLog() {
                       aria-label={`${l.label}, ${l.period}, ${l.months} months`}
                     >
                       <span className="exp-bar" />
-                      <span className="exp-tag mono">
-                        Δ {l.months} MO
-                      </span>
                     </button>
                     {/* Lane label, outside the bar */}
                     <span
@@ -126,7 +111,7 @@ export default function ExperienceLog() {
                             : { left: `calc(${pct(l.end)}% + 10px)` }
                       }
                     >
-                      {l.label}
+                      {l.label} <span className="text-[var(--dim)]">· Δ {l.months} mo</span>
                     </span>
                   </li>
                 );
@@ -242,17 +227,5 @@ export default function ExperienceLog() {
         </p>
       </div>
     </section>
-  );
-}
-
-function Corners() {
-  const c = "absolute h-3 w-3 border-[var(--fg)]";
-  return (
-    <span aria-hidden="true">
-      <span className={`${c} -left-px -top-px border-l border-t`} />
-      <span className={`${c} -right-px -top-px border-r border-t`} />
-      <span className={`${c} -bottom-px -left-px border-b border-l`} />
-      <span className={`${c} -bottom-px -right-px border-b border-r`} />
-    </span>
   );
 }

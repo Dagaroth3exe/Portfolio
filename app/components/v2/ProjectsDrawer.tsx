@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { projects, type Project } from "../../lib/content";
 import { TLink } from "../Transition";
 import ProjectCover from "../ui/ProjectCover";
+import Archive from "./Archive";
 import FileRow from "./FileRow";
 import GlitchText from "./GlitchText";
 import Measure from "./Measure";
@@ -47,6 +48,8 @@ export default function ProjectsDrawer() {
           </li>
         ))}
       </ul>
+
+      <Archive />
     </section>
   );
 }
@@ -118,6 +121,16 @@ function FileCard({ project: p, index, total }: { project: Project; index: numbe
           <p className="mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">{p.subtitle}</p>
           <h3 className="display mt-2 text-[clamp(2.2rem,3.6vw,3.4rem)] text-[var(--fg)]">{p.title}</h3>
           <p className="mt-3 max-w-xl text-[var(--fg-2)] leading-snug">→ {p.outcome}</p>
+          {p.live && (
+            <a href={p.live} target="_blank" rel="noopener noreferrer" className="group/live mt-4 inline-flex flex-col gap-1">
+              <span className="inline-flex items-center gap-2 mono text-[10px] uppercase tracking-[0.12em] text-[var(--fg)]">
+                <span className="size-1.5 rounded-full bg-[#E21B2D] animate-pulse" aria-hidden="true" /> Live
+              </span>
+              <span className="text-[11px] text-[var(--muted)] underline decoration-[var(--line)] underline-offset-2 transition-colors group-hover/live:text-[var(--fg)]">
+                {p.live.replace(/^https?:\/\//, "")}
+              </span>
+            </a>
+          )}
           {p.metrics && (
             <dl className="mt-5 flex flex-wrap gap-x-6 gap-y-2 mono text-[11px]">
               {p.metrics.slice(0, 3).map((m) => (

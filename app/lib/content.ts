@@ -106,7 +106,7 @@ export const toolbox: { group: string; items: string[] }[] = [
   },
   {
     group: "Voice & Vision",
-    items: ["faster-whisper", "AI4Bharat IndicConformer", "Piper / Kokoro TTS", "Wake-word detection", "Face recognition (Antelope v2)", "Blur, lighting & multi-face checks"],
+    items: ["faster-whisper", "AI4Bharat IndicConformer", "Piper / Kokoro TTS", "Wake-word detection", "InsightFace (Antelope v2)", "Blur, lighting & multi-face checks"],
   },
   {
     group: "Model R&D & Evals",
@@ -240,6 +240,7 @@ export const projects: Project[] = [
     features: ["Ingredient input", "AI recipe generation", "Modular UI states", "Accessible by design"],
     tech: ["React", "Vite", "Tailwind CSS", "Context API", "AI API"],
     github: "https://github.com/Dagaroth3exe/Leftover-Logic",
+    live: "https://leftover-logic.vercel.app",
     video: {
       mp4: "/work/leftover-demo.mp4",
       webm: "/work/leftover-demo.webm",
@@ -336,6 +337,28 @@ export const projects: Project[] = [
     features: ["Integrated notes", "Task management", "Pomodoro timer", "Alerts", "Email + OAuth auth", "Real-time dashboard"],
     tech: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS", "shadcn/ui", "Framer Motion"],
     github: "https://github.com/Dagaroth3exe/Orchestrix",
+  },
+];
+
+export type ArchiveProject = { title: string; description: string };
+export type ArchiveCompany = { company: string; projects: ArchiveProject[] };
+
+/** Smaller, internal company work — one line to place it, then the full write-up on demand. */
+export const projectArchive: ArchiveCompany[] = [
+  {
+    company: "DJT Corporations & Investments",
+    projects: [
+      {
+        title: "MFI Assistant",
+        description:
+          "A self-service help backend for the company's Android microfinance app. Rural, mostly less-literate borrowers ask in Hindi or English about applying, paying EMIs, or their own loan, and get answers from real records through read-only, session-checked access. General questions (how to apply, who your field officer is, how to pay an EMI) live in MongoDB, written in everyday spoken Hindi (लोन, EMI, ब्रांच) as well as English. Personal answers (loan status, next EMI, recent payments) come from the real loan and collection records, with the customer identified only through the finance app's login session, checked read-only for being live, customer-type and unexpired. A QuerySense beta behind a Labs switch let borrowers record a voice question, transcribed with AI4Bharat IndicConformer, with an editable transcript and English translation shown before it's stored for developers to answer. Built into the company's FastAPI service layout with Docker, a health check, security headers, a request-size limit, a non-root container user and an audit log of every account lookup, and deployed to QA and production with the Android, backend and server teams. Python, FastAPI, MongoDB, AI4Bharat IndicConformer, Ollama (Qwen 2.5), Docker.",
+      },
+      {
+        title: "Face Attendance",
+        description:
+          "A face-recognition attendance system planned for the company's microfinance app. Attendance photos are taken on phones, often in poor light, with motion blur or other people in frame, so the system had to reject bad captures and pick the right face before attempting recognition. I added lighting validation and blur detection to reject poorly lit or blurry captures before recognition runs, multiple-face detection plus a primary-face tracker that reliably selects the right face when more than one person is in frame, and moved recognition from InsightFace's default Buffalo v1 model pack to its Antelope v2 pack for better accuracy. Tested and maintained locally with GPU acceleration in the QA environment. Python, InsightFace (Buffalo v1 → Antelope v2), computer vision, GPU.",
+      },
+    ],
   },
 ];
 

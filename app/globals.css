@@ -332,7 +332,7 @@ html[data-gl="ready"] .scene-layer canvas { opacity: 1; }
 }
 .btn:hover { color: var(--ink); border-color: var(--paper); }
 .btn:hover::before { transform: translateX(0) skewX(calc(var(--slant) * -1)); }
-.btn--red { background: var(--red); border-color: var(--red); }
+.btn--red { background: var(--red); border-color: var(--red); color: var(--ink); }
 .btn--red::before { background: var(--paper); }
 .btn-arrow { transition: transform 0.5s var(--ease-out); }
 .btn:hover .btn-arrow { transform: translateX(4px); }
@@ -578,8 +578,9 @@ html.intro-on .intro2, .intro2.is-out { display: block; position: fixed; inset: 
 .file-tab-cover img, .file-tab-cover > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: filter 0.6s; }
 .file-tab:hover .file-tab-cover img, .file-tab:hover .file-tab-cover > *, .file-tab.is-active .file-tab-cover img, .file-tab.is-active .file-tab-cover > * { filter: none; }
 .file-tab-body { display: flex; min-width: 0; flex-direction: column; gap: 0.15rem; }
-.file-tab-num { font: 400 9.5px/1 var(--ff-mono), monospace; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.file-tab-num { display: flex; align-items: center; gap: 0.5rem; font: 400 9.5px/1 var(--ff-mono), monospace; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .file-tab.is-active .file-tab-num { color: var(--fg); }
+.file-tab-live-dot { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--fg); }
 .file-tab-title { font-family: var(--ff-display), sans-serif; font-weight: 600; font-size: 1.05rem; line-height: 1.2; letter-spacing: -0.02em; }
 .file-tab-sub { font-size: 0.72rem; line-height: 1.3; color: var(--fg-2); }
 @media (prefers-reduced-motion: reduce) { .file-tab { transition-duration: 0.01s; } }
@@ -589,6 +590,16 @@ html.intro-on .intro2, .intro2.is-out { display: block; position: fixed; inset: 
   from { transform: translateX(-28px); clip-path: inset(0 100% 0 0); opacity: 0.4; }
   to { transform: none; clip-path: inset(0 0 0 0); opacity: 1; }
 }
+
+/* ---- Work archive ---- */
+.archive-caret { display: inline-block; transition: transform 0.25s var(--ease-out); }
+.archive-caret.is-open { transform: rotate(90deg); }
+.archive-in { animation: archive-in 0.35s var(--ease-out) both; }
+@keyframes archive-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .archive-in, .archive-caret { animation: none; transition: none; } }
 
 /* ---- Receipts ---- */
 .receipt {
@@ -638,13 +649,8 @@ html.intro-on .intro2, .intro2.is-out { display: block; position: fixed; inset: 
 }
 .exp-span.is-edu::before { left: 0; } .exp-span.is-edu::after { right: 0; }
 .exp-axis.is-on .exp-bar { transform: translateY(-50%) scaleX(1); }
-.exp-tag {
-  position: absolute; left: 50%; top: -6px; transform: translate(-50%, -100%); font-size: 10px; letter-spacing: 0.06em;
-  color: var(--fg-2); white-space: nowrap; opacity: 0; transition: opacity 0.4s 1s;
-}
-.exp-axis.is-on .exp-tag { opacity: 1; }
 .exp-span:hover .exp-bar, .exp-span.is-hot .exp-bar { outline: 1px solid var(--fg); outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { .exp-bar, .exp-tag { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .exp-bar { transition: none; } }
 
 
 /* ---- Easter egg: pixel-glitch entrance ---- */
