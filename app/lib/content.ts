@@ -288,6 +288,13 @@ export const projects: Project[] = [
     tech: ["Next.js", "TypeScript", "React 19", "Firebase Auth", "Supabase (Postgres)", "Groq (gpt-oss-120b)", "Web Push", "react-three-fiber", "GSAP", "Tailwind CSS", "shadcn/ui"],
     github: "https://github.com/Dagaroth3exe/Orchestrix",
     live: "https://opusday.vercel.app",
+    image: {
+      src: "/work/opusday-home.webp",
+      alt: "The Opusday dashboard: the AI command bar, Due today/Open tasks/Notes/Unread alerts stat cards, and today's task and this week's calendar.",
+      width: 1248,
+      height: 715,
+      caption: "Type a plain-language message into the AI command bar — it decides whether it's a task, a note or a timer.",
+    },
   },
 ];
 
