@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { projects, type Project } from "../../lib/content";
 import { TLink } from "../Transition";
 import ProjectCover from "../ui/ProjectCover";
@@ -88,7 +89,7 @@ function FileCard({ project: p, index, total }: { project: Project; index: numbe
       <div className="flex items-center justify-between gap-4 border-b border-[var(--line)] px-4 py-2.5 mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">
         <span>
           File {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")} — {p.slug}
-          {p.video ? ".mp4" : ".svg"}
+          {p.video ? ".mp4" : p.image ? p.image.src.slice(p.image.src.lastIndexOf(".")) : ".svg"}
         </span>
         <span className="hidden sm:inline">{p.domain}</span>
       </div>
@@ -110,6 +111,14 @@ function FileCard({ project: p, index, total }: { project: Project; index: numbe
               <source src={p.video.mp4} type="video/mp4" />
               {p.video.webm && <source src={p.video.webm} type="video/webm" />}
             </video>
+          ) : p.image ? (
+            <Image
+              src={p.image.src}
+              alt={p.image.alt}
+              fill
+              sizes="(min-width: 1024px) 58vw, 100vw"
+              className="object-cover object-top grayscale contrast-[1.05] transition-[filter] duration-700 group-hover/m:grayscale-0"
+            />
           ) : (
             <ProjectCover project={p} art className="absolute inset-0 h-full w-full grayscale contrast-125 transition-[filter] duration-700 group-hover/m:grayscale-0" />
           )}
