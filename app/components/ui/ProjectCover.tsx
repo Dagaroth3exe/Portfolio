@@ -15,7 +15,7 @@ const H = 520;
 
 /** Second glow colour per project (the first is the accent). */
 const GLOW2: Record<string, string> = {
-  orchestrix: "#22D3EE",
+  opusday: "#22D3EE",
   "leftover-logic": "#FF7A1A",
   f1netuned: "#FF6A5E",
 };
@@ -59,7 +59,7 @@ export default function ProjectCover({
   const a = project.accent;
   const b = project.accentTo ?? GLOW2[project.slug] ?? a;
   const ART: Record<string, (p: ArtProps) => ReactNode> = {
-    orchestrix: Orchestrix,
+    opusday: Opusday,
     "leftover-logic": Leftover,
     f1netuned: Motorsports,
   };
@@ -127,15 +127,21 @@ const Pool = ({ id, cx, cy, r, c, o = 0.35 }: { id: string; cx: number; cy: numb
 
 /* ---------------------------------------------------------------- marks */
 
-/* Orchestrix: three panels, gently offset */
-function Orchestrix({ id, a }: ArtProps) {
+/* Opusday: a vinyl record, mid-spin, with a tonearm reaching in */
+function Opusday({ id, a }: ArtProps) {
   return (
     <g>
-      <Pool id={id} cx={420} cy={250} r={120} c={a} o={0.22} />
-      <rect x="270" y="150" width="200" height="140" rx="14" {...FAINT} />
-      <rect x="310" y="190" width="200" height="140" rx="14" {...HAIR} />
-      <rect x="350" y="230" width="200" height="140" rx="14" fill={a} fillOpacity="0.14" stroke={a} strokeOpacity="0.8" strokeWidth="1.25" />
-      <circle cx="510" cy="270" r="16" {...HAIR} stroke={a} />
+      <Pool id={id} cx={400} cy={260} r={120} c={a} o={0.22} />
+      {[150, 118, 86, 54].map((r, i) => (
+        <circle key={r} cx="400" cy="260" r={r} {...(i === 0 ? FAINT : HAIR)} strokeOpacity={i === 0 ? 1 : 0.4 + i * 0.15} />
+      ))}
+      <circle cx="400" cy="260" r="18" fill={a} opacity="0.3" />
+      <circle cx="400" cy="260" r="18" {...HAIR} stroke={a} />
+      <circle cx="400" cy="260" r="4" fill="rgba(245,247,250,0.6)" />
+      {/* tonearm: pivot top-right, head resting on the groove */}
+      <line x1="560" y1="130" x2="452" y2="226" {...HAIR} />
+      <circle cx="560" cy="130" r="10" {...FAINT} />
+      <circle cx="452" cy="226" r="4" fill={a} />
     </g>
   );
 }
