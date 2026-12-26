@@ -11,12 +11,12 @@ export default function Home() {
   return (
     <main id="main" className="column">
       <Hero />
-      <Interests />
       <Experiments />
       <Archive />
       <Timeline />
       <Apparatus />
       <Viva />
+      <Interests />
       <Contact />
     </main>
   );

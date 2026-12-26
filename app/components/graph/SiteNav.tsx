@@ -5,11 +5,11 @@ import { person } from "../../lib/content";
 import { TLink } from "../Transition";
 
 const LINKS = [
-  ["interests", "Interests"],
   ["work", "Work"],
   ["timeline", "Timeline"],
   ["apparatus", "Apparatus"],
   ["viva", "Viva"],
+  ["interests", "Interests"],
   ["contact", "Contact"],
 ];
 
