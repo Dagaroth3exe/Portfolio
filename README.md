@@ -1,7 +1,7 @@
 # Rishabh Parashar: Portfolio
 
-An immersive portfolio built around a 3D "3" emblem. Next.js 16 (App Router), React 19,
-React Three Fiber, GSAP and Lenis.
+A portfolio drawn on graph paper: a green cutting mat with white grid lines, off-white sheets
+on top, and hand-drawn animated figures. Next.js 16 (App Router), React 19, Canvas 2D, GSAP and Lenis.
 
 ```bash
 npm install
@@ -14,38 +14,41 @@ npm run build && npm start
 ```
 app/
   lib/
-    content.ts        ← ALL copy and data (projects, experience, skills…)
-    logo.ts           ← emblem geometry: single source for SVG + 3D + favicon
-    scene-store.ts    ← shared state between DOM and WebGL (pointer, spin)
-    use-reveals.ts    ← scroll motion vocabulary (data-split / data-reveal / …)
+    content.ts        ← ALL copy and data. Home-page copy is at the bottom of the file
+    sketch/           ← the drawings: core.ts (wobbly pen + tiny 3D), then one file per figure
+    use-reveals.ts    ← scroll motion on case studies (data-split / data-reveal / …)
   components/
-    three/            ← persistent WebGL layer: Emblem, Background shader, Atmosphere
-    sections/         ← Hero, Work (projects), Experience, Skills, About, Contact
-    ui/               ← LogoMark, Magnetic, SectionHead, ProjectCover
+    graph/            ← the home page: Mat, SiteNav, one component per section, SketchCanvas
+    ui/               ← pieces used by the case studies
     Transition.tsx    ← slanted route-transition sweeps + <TLink>
   work/[slug]/        ← statically generated case-study pages
 ```
 
-### How the 3D choreography works
+`components/v2`, `components/sections`, `components/three` and a few files beside them belong to the
+previous design and are no longer imported.
 
-Each section declares `data-pose="hero|about|…"`. The emblem (`three/Emblem.tsx`) blends
-between the poses in the `DESKTOP` / `MOBILE` tables, based on which section is at the
-middle of the viewport. To change where the emblem sits in a section, edit that section's
-pose there.
+### How a figure works
+
+A figure is a factory returning `{ draw(pen, frame) }` (see `Figure` in `lib/sketch/core.ts`).
+`<SketchCanvas make={createLoss} />` runs it: only while on screen, at up to 2x resolution, and as a
+single still frame when the visitor prefers reduced motion.
+
+- **Interests:** edit `interests` in `content.ts`. The lap gets one turn per entry; `figure` picks the
+  drawing from `FIGURES` in `lib/sketch/lap.ts`.
+- **Archive:** edit `archive` in `content.ts`; the hover animations are in `lib/sketch/archive.ts`.
+- **The name:** uses the letters in `GLYPHS` in `lib/sketch/name.ts`. Add a glyph to use a new letter.
 
 ### Adding a project
 
-Add an entry to `projects` in `content.ts`. It appears in the gallery and gets a case-study
-page at `/work/<slug>`. To give it a generative cover, add a branch in
-`ui/ProjectCover.tsx`.
+Add an entry to `projects` in `content.ts` for the case study at `/work/<slug>`, and its short
+version to `experiments` (same slug) for the home page.
 
 ### Accessibility and performance
 
-- `prefers-reduced-motion`: no smooth scroll, static reveals, and the WebGL scene renders
-  on demand.
-- Three.js is code-split and booted on idle. A flat SVG emblem shows until WebGL is ready
-  (or permanently if WebGL is unavailable).
-- Adaptive DPR (`PerformanceMonitor`), and fewer particles on small screens.
-- Skip link, keyboard-operable menu (Escape closes it), focus styles, ARIA on interactive pieces.
+- `prefers-reduced-motion`: no smooth scroll, no autoplay, and every figure is a still frame.
+- Figures stop drawing off-screen; archive previews run only while they are open.
+- The carousel can be paused, archive previews open on hover, keyboard focus or tap, and every canvas
+  has a text description.
+- Skip link, focus styles, ARIA on interactive pieces.
 
 See `CONTENT_NOTES.md` for content that still needs input.

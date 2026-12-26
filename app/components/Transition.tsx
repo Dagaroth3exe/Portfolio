@@ -8,7 +8,7 @@ import { scrollToTarget, useLenis } from "./SmoothScroll";
 import LogoMark from "./ui/LogoMark";
 
 /**
- * Route transitions: three slanted livery panels (navy / blue / red) sweep
+ * Route transitions: three slanted panels (pale green / mid green / mat) sweep
  * across the screen at the emblem's italic angle, the route swaps underneath,
  * then the panels exit the other way.
  */
@@ -88,7 +88,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
         <div className="tr-panel tr-panel--red" />
         <div className="tr-panel tr-panel--blue" />
         <div className="tr-panel tr-panel--navy" />
-        <LogoMark className="tr-mark" color="#E21B2D" />
+        <LogoMark className="tr-mark" color="#f5f7f1" />
       </div>
     </TransitionContext.Provider>
   );

@@ -1,22 +1,28 @@
 @import "tailwindcss";
 
 /* =========================================================
-   DESIGN TOKENS — monochrome "blueprint" language
-   Paper + ink, one inverted (dark) scope. Colour only appears
-   in the intro beams and in real product footage.
+   DESIGN TOKENS — a green cutting mat with off-white sheets on it.
+   Ink and greens do the work; red is the only accent.
    ========================================================= */
 :root {
-  /* Dark everywhere: the whole site is the hero's terminal */
-  --bg: #0c0c0b;
-  --bg-2: #171715;
-  --fg: #ece9e1;
-  --fg-2: #cfcbc2;
-  --muted: #8d8a82;
-  --dim: #5d5b56;
-  --line: rgba(236, 233, 225, 0.13);
-  --line-strong: rgba(236, 233, 225, 0.3);
+  /* The mat: everything outside a sheet */
+  --mat: #1e6b46;
+  --mat-muted: #cfe6d6;
+  --edge: #0f4630;
+  /* The sheets */
+  --bg: #f5f7f1;
+  --bg-2: #ffffff;
+  --fg: #14332a;
+  --fg-2: #33493f;
+  --muted: #4d5f54;
+  --dim: #5a6c61;
+  --green: #1e6b46;
+  --accent-red: #b3221a;
+  --line: #b9c9bc;
+  --line-strong: rgba(20, 51, 42, 0.45);
 
   --gutter: clamp(1rem, 4vw, 3.5rem);
+  --sheet-pad: clamp(20px, 4vw, 50px);
   --max: 1600px;
   --nav-h: 64px;
   --slant: 22.8deg; /* atan(0.42) — the 3's italic angle */
@@ -67,8 +73,8 @@
    BASE
    ========================================================= */
 html {
-  background: var(--bg);
-  color-scheme: dark;
+  background: var(--mat);
+  color-scheme: light;
   -webkit-text-size-adjust: 100%;
 }
 html.lenis, html.lenis body { height: auto; }
@@ -76,7 +82,7 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: hidden; }
 
 body {
-  background-color: var(--bg);
+  background-color: var(--mat);
   color: var(--fg-2);
   font-family: var(--ff-body), system-ui, sans-serif;
   font-size: 16px;
@@ -86,14 +92,6 @@ body {
   overflow-x: clip;
 }
 html.menu-open body { overflow: hidden; }
-
-/* CRT scanlines over the whole screen (screen-space, like a real monitor) */
-body::after {
-  content: ""; position: fixed; inset: 0; z-index: 150; pointer-events: none; opacity: 0.45;
-  background: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, 0.28) 2px 3px);
-}
-@media print { body::after { display: none; } }
-.display { text-shadow: 0 0 14px rgba(236, 233, 225, 0.16); }
 
 ::selection { background: var(--fg); color: var(--bg); }
 
@@ -226,9 +224,9 @@ html[data-gl="ready"] .scene-layer canvas { opacity: 1; }
   position: absolute; inset: 0;
   clip-path: polygon(-45% 0, -45% 0, -65% 100%, -65% 100%); /* GSAP sweeps this */
 }
-.tr-panel--red { background: var(--red); }
-.tr-panel--blue { background: var(--blue); }
-.tr-panel--navy { background: var(--midnight); }
+.tr-panel--red { background: #a9ddb2; }
+.tr-panel--blue { background: #2f8a5c; }
+.tr-panel--navy { background: var(--edge); }
 .tr-mark { position: absolute; left: 50%; top: 50%; width: 80px; margin: -40px 0 0 -40px; opacity: 0; }
 
 /* =========================================================
@@ -855,3 +853,167 @@ html.intro-on .boot, .boot.is-out {
 .ruler-sound:hover, .ruler-sound[aria-pressed="true"] { color: var(--fg); }
 .ruler-sound[data-state="locked"] { color: var(--bg); background: var(--fg); animation: snd-blink 1.6s steps(1) infinite; }
 @keyframes snd-blink { 50% { opacity: 0.55; } }
+
+/* =========================================================
+   GRAPH — the mat, the sheets and their controls
+   ========================================================= */
+.mat {
+  position: relative;
+  overflow-x: clip;
+  min-height: 100vh;
+  background-color: var(--mat);
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.36) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.36) 1.5px, transparent 1.5px),
+    linear-gradient(rgb(255 255 255 / 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.2) 1px, transparent 1px),
+    linear-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.09) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 50px 50px, 50px 50px, 10px 10px, 10px 10px;
+}
+.column {
+  width: 100%;
+  max-width: calc(1240px + 2 * clamp(12px, 6.95vw, 100px));
+  margin-inline: auto;
+  padding-inline: clamp(12px, 6.95vw, 100px);
+}
+
+.mat-ruler { display: none; }
+@media (min-width: 1101px) {
+  .mat-ruler {
+    display: block; position: absolute; inset: 0 auto 0 49px; width: 2px;
+    background: #fff; pointer-events: none;
+  }
+  .mat-ruler::before, .mat-ruler::after { content: ""; position: absolute; top: 0; bottom: 0; }
+  .mat-ruler::before {
+    left: -4px; width: 10px; opacity: 0.55;
+    background: linear-gradient(#fff 1.5px, transparent 1.5px) 0 0 / 10px 10px;
+  }
+  .mat-ruler::after {
+    left: -9px; width: 20px;
+    background: linear-gradient(#fff 2px, transparent 2px) 0 0 / 20px 100px;
+  }
+  .mat-ruler span {
+    position: absolute; right: 16px;
+    font: 500 14px/18px var(--ff-mono), monospace; color: #fff;
+  }
+}
+/* Sheets sit above these, so the crosshair only shows on the mat */
+.mat-cross, .mat-readout { display: none; position: absolute; left: 0; top: 0; pointer-events: none; }
+@media (hover: hover) and (min-width: 900px) {
+  .mat-cross, .mat-readout { display: block; }
+}
+.mat-cross { z-index: 1; }
+.mat-cross--h { top: -1px; width: 100%; border-top: 1px dashed rgb(255 255 255 / 0.75); }
+.mat-cross--v { left: -1px; height: 100%; border-left: 1px dashed rgb(255 255 255 / 0.75); }
+.mat-readout {
+  z-index: 6; opacity: 0; padding: 1px 7px; border-radius: 3px; background: var(--fg);
+  font: 500 13px/20px var(--ff-mono), monospace; color: #fff;
+}
+.mat-link { display: inline-flex; min-height: 44px; align-items: center; color: #fff; }
+.mat-link:hover { text-decoration: underline; text-underline-offset: 5px; }
+.mat :focus-visible { outline: 3px solid var(--accent-red); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
+
+.sheet {
+  position: relative; z-index: 2;
+  margin-top: 50px;
+  padding: clamp(28px, 4vw, 50px) var(--sheet-pad);
+  border-radius: 6px;
+  background: var(--bg);
+  box-shadow:
+    1px 1px 0 #cfdccf, 2px 2px 0 #cfdccf, 3px 3px 0 #bccdbf, 4px 4px 0 #bccdbf, 5px 5px 0 #a9bfae, 6px 6px 0 #a9bfae,
+    0 22px 44px rgb(5 32 20 / 0.34);
+}
+.code-heading {
+  font: 500 clamp(25px, 3.2vw, 42px)/50px var(--ff-mono), monospace;
+  letter-spacing: -0.03em; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--fg);
+}
+.extrude-10 {
+  box-shadow:
+    1px 1px 0 var(--edge), 2px 2px 0 var(--edge), 3px 3px 0 var(--edge), 4px 4px 0 var(--edge), 5px 5px 0 var(--edge),
+    6px 6px 0 var(--edge), 7px 7px 0 var(--edge), 8px 8px 0 var(--edge), 9px 9px 0 var(--edge), 10px 10px 0 var(--edge);
+}
+
+/* Buttons are keys: flat, raised (with a thick edge) or bare */
+.key {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 4px 20px;
+  border: 1.5px solid var(--fg); border-radius: 4px; background: var(--bg); color: var(--fg);
+  font: 500 16px/30px var(--ff-mono), monospace; cursor: pointer;
+}
+.key--raised, .key--green {
+  background: #fff;
+  box-shadow: 1px 1px 0 var(--edge), 2px 2px 0 var(--edge), 3px 3px 0 var(--edge), 4px 4px 0 var(--edge), 5px 5px 0 var(--edge);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.key--raised:active, .key--green:active { transform: translate(4px, 4px); box-shadow: 1px 1px 0 var(--edge); }
+.key--green { background: var(--green); color: #fff; }
+.key--bare { border-color: transparent; background: transparent; text-decoration: underline; text-underline-offset: 5px; }
+.key:hover { text-decoration: underline; text-underline-offset: 5px; }
+.key--bare:hover { text-decoration-thickness: 2px; }
+.chip-key {
+  min-height: 44px; padding: 4px 12px; border: 1.5px solid var(--green); border-radius: 4px;
+  background: #fff; color: var(--fg); font: 500 14px/24px var(--ff-mono), monospace; cursor: pointer;
+}
+.chip-key[aria-pressed="true"] { background: var(--green); color: #fff; }
+
+/* Project screenshots: a tilted print that turns to face you */
+.print {
+  display: block; padding: 8px; border: 1px solid var(--fg); border-radius: 4px; background: #fff;
+  transform: rotateY(12deg) rotateX(4deg);
+  transition: transform 0.5s var(--ease-out);
+  box-shadow:
+    2px 2px 0 var(--edge), 4px 4px 0 var(--edge), 6px 6px 0 var(--edge), 8px 8px 0 var(--edge), 10px 10px 0 var(--edge),
+    12px 12px 0 var(--edge);
+}
+.print--flip { transform: rotateY(-12deg) rotateX(4deg); }
+.print:hover, .print:focus-visible { transform: none; }
+.print img { width: 100%; height: auto; }
+
+/* Archive rows and their hover previews */
+.archive-row {
+  position: relative; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 20px;
+  padding: 22px 16px; border-bottom: 1px solid var(--line); transition: background 0.2s;
+}
+.archive-title { flex: 0 0 262px; font-size: 22px; line-height: 30px; letter-spacing: -0.01em; font-weight: 600; color: var(--fg); }
+.archive-title button { text-align: left; cursor: pointer; }
+.archive-text { flex: 1 1 300px; min-width: 0; margin-right: 470px; padding-top: 2px; }
+.archive-hint {
+  position: absolute; right: 24px; top: 22px; display: inline-flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 500; line-height: 30px; color: var(--green);
+}
+.archive-preview {
+  position: absolute; right: 16px; top: calc(50% - 146px); z-index: 4; width: 430px; overflow: hidden;
+  border: 1.5px solid var(--fg); border-radius: 6px; background: var(--bg); pointer-events: none;
+  opacity: 0; transform: translateX(18px) scale(0.96);
+  transition: opacity 0.22s, transform 0.35s var(--ease-out);
+  box-shadow:
+    1px 1px 0 var(--edge), 2px 2px 0 var(--edge), 3px 3px 0 var(--edge), 4px 4px 0 var(--edge), 5px 5px 0 var(--edge),
+    6px 6px 0 var(--edge), 7px 7px 0 var(--edge), 8px 8px 0 var(--edge);
+}
+.archive-row:first-child .archive-preview { top: -6px; }
+.archive-row:last-child .archive-preview { top: auto; bottom: -6px; }
+@media (min-width: 1000px) and (hover: hover) {
+  .archive-row:hover, .archive-row:has(button:focus-visible) { z-index: 3; background: #fff; }
+  .archive-row:hover .archive-preview, .archive-row:has(button:focus-visible) .archive-preview { opacity: 1; transform: none; }
+  .archive-row:hover .archive-hint { opacity: 0; }
+  .archive-row:hover button { text-decoration: underline; text-underline-offset: 5px; }
+}
+@media (min-width: 1000px) and (hover: none) {
+  .archive-row.is-open { z-index: 3; background: #fff; }
+  .archive-row.is-open .archive-preview { opacity: 1; transform: none; }
+  .archive-row.is-open .archive-hint { opacity: 0; }
+}
+@media (max-width: 999px) {
+  .archive-row { padding-inline: 0; }
+  .archive-hint { right: 4px; }
+  .archive-title { flex: 1 1 150px; padding-right: 70px; }
+  .archive-text { flex-basis: 100%; margin-right: 0; }
+  .archive-preview { display: none; position: static; width: 100%; max-width: calc(100% - 8px); margin: 12px 0 8px; opacity: 1; transform: none; }
+  .archive-row.is-open .archive-preview { display: block; }
+}
+@media (max-width: 999px) and (hover: hover) {
+  .archive-row:hover .archive-preview { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .print, .archive-preview, .key { transition: none; }
+}

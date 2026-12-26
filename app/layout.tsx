@@ -1,31 +1,41 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Inter_Tight, JetBrains_Mono } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Sans_Devanagari, Kalam } from "next/font/google";
 import "./globals.css";
+import Mat from "./components/graph/Mat";
+import SiteNav from "./components/graph/SiteNav";
 import SmoothScroll from "./components/SmoothScroll";
 import { TransitionProvider } from "./components/Transition";
-import NavV2 from "./components/v2/NavV2";
-import IntroV2 from "./components/v2/IntroV2";
-import ThreeEgg from "./components/v2/ThreeEgg";
-import PageRulers from "./components/v2/PageRulers";
 
-const display = Archivo({
+const body = IBM_Plex_Sans({
   subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--ff-display",
-  display: "swap",
-});
-
-const body = Inter_Tight({
-  subsets: ["latin"],
+  weight: ["400", "500", "600"],
   variable: "--ff-body",
   display: "swap",
 });
 
-const mono = JetBrains_Mono({
+const mono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   variable: "--ff-mono",
   display: "swap",
+});
+
+/** Hindi in the voice and microfinance figures. */
+const devanagari = IBM_Plex_Sans_Devanagari({
+  subsets: ["devanagari"],
+  weight: ["500"],
+  variable: "--ff-deva",
+  display: "swap",
+  preload: false,
+});
+
+/** Handwriting, only for the red margin notes. */
+const hand = Kalam({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--ff-hand",
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -44,33 +54,32 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0c0c0b",
-  colorScheme: "dark",
+  themeColor: "#1e6b46",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${display.variable} ${body.variable} ${mono.variable}`}
+      className={`${body.variable} ${mono.variable} ${devanagari.variable} ${hand.variable}`}
       suppressHydrationWarning
     >
       <head>
         {/* Enable motion pre-states only when JS runs — content is never hidden without it */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){var h=document.documentElement;h.classList.add('js-motion');try{if(location.pathname==='/'&&!sessionStorage.getItem('intro-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('intro-on')}catch(e){}})()`,
+            __html: `document.documentElement.classList.add('js-motion')`,
           }}
         />
       </head>
       <body>
-        <IntroV2 />
-        <ThreeEgg />
-        <PageRulers />
         <SmoothScroll>
           <TransitionProvider>
-            <NavV2 />
-            <div className="page">{children}</div>
+            <Mat>
+              <SiteNav />
+              {children}
+            </Mat>
           </TransitionProvider>
         </SmoothScroll>
       </body>
