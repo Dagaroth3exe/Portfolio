@@ -23,6 +23,7 @@ import {
 } from "./core";
 import { createAgent } from "./agent";
 import { createAutomations } from "./automations";
+import { createEngine } from "./engine";
 import { createEvals } from "./evals";
 import { createJapan } from "./japan";
 import { createMotion } from "./motion";
@@ -33,6 +34,7 @@ import { edge, samplePoint, TRACK } from "./track";
 
 const FIGURES = {
   race: createRace,
+  engine: createEngine,
   japan: createJapan,
   evals: createEvals,
   motion: createMotion,

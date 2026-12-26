@@ -522,6 +522,11 @@ export const interests = [
     text: "Race weekends are where I study systems under pressure.",
     built: "8-bit Motorsports: a fine-tuned F1 model inside a pixel-art site.",
   },
+  {
+    figure: "engine",
+    label: "Cars & engines",
+    text: "Suck, squeeze, bang, blow. Four cylinders, firing order 1-3-4-2.",
+  },
   { figure: "japan", label: "Japan", text: "Torii gates, mountains and the tide." },
   {
     figure: "evals",
