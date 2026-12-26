@@ -203,6 +203,8 @@ export class NamePlot {
         let u = w / (units + 1.6);
         u = u >= 20 ? Math.floor(u / 5) * 5 : Math.floor(u * 2) / 2;
         const big = u > 15;
+        // Too small to sit on the printed squares anyway, so stretch the letters to fill the space
+        const v = u >= 20 ? u : clamp((p.h - 46) / 15.2, u, 1.7 * u);
         const ox = f.snap[0] + 20;
         const oy = f.snap[1] + (big ? 40 : 16);
 
@@ -216,12 +218,12 @@ export class NamePlot {
         this.words.forEach((word, row) => {
           let x = 0;
           [...word].forEach((ch, i) => {
-            drawLetter(p, ch, ox + x * u, oy + row * u * 8, u, D, f.age - row * 0.15, i, row);
+            drawLetter(p, ch, ox + x * u, oy + row * v * 8, u, v, D, f.age - row * 0.15, i, row);
             x += GLYPHS[ch].w + 1;
           });
         });
 
-        if (big) {
+        if (u >= 20) {
           const y = oy + u * 14 + 34;
           p.arrow(ox, y, ox + units * u, y, "#fff", 1.4);
           p.line(ox, y - 6, ox, y + 6, "#fff", 1.4);
@@ -242,13 +244,24 @@ export class NamePlot {
   };
 }
 
-function drawLetter(p: Pen, ch: string, X: number, Y: number, u: number, D: V2, age: number, i: number, row: number) {
+function drawLetter(
+  p: Pen,
+  ch: string,
+  X: number,
+  Y: number,
+  u: number,
+  v: number,
+  D: V2,
+  age: number,
+  i: number,
+  row: number,
+) {
   const c = p.c;
   const big = u > 15;
   const glyph = GLYPHS[ch];
   const outline = clamp((age - i * 0.07) / 0.7, 0, 1);
   const loops = glyph.loops.map((loop, n) => {
-    const q = loop.map((a) => [X + a[0] * u, Y + a[1] * u]);
+    const q = loop.map((a) => [X + a[0] * u, Y + a[1] * v]);
     return area(q) > 0 === (n === 0) ? q : q.reverse();
   });
   p.amp = 0.5;
@@ -279,12 +292,12 @@ function drawLetter(p: Pen, ch: string, X: number, Y: number, u: number, D: V2, 
       c.save();
       c.clip("evenodd");
       c.beginPath();
-      c.rect(X - 2, Y + 6 * u * (1 - shade) - 2, glyph.w * u + 4, 6 * u * shade + 4);
+      c.rect(X - 2, Y + 6 * v * (1 - shade) - 2, glyph.w * u + 4, 6 * v * shade + 4);
       c.clip();
       p.hatch(
         [
           [X, Y],
-          [X + glyph.w * u, Y + 6 * u],
+          [X + glyph.w * u, Y + 6 * v],
         ],
         "rgba(30,107,70,.34)",
         big ? 6 : 3.5,

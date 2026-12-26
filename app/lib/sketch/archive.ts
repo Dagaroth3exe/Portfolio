@@ -246,18 +246,19 @@ export function createLoan(): Figure {
       p.amp = 0.5;
       p.card(x, y, pw, ph, { e: 7, r: 14, lw: 2 });
       p.card(x + pw / 2 - 18, y + 7, 36, 5, { fill: INK, r: 3 });
+      const script = pw < 150 ? 14 : 17;
       const Q = "मेरी अगली EMI कब है?",
         k = clamp(u / 1.5, 0, 1);
       p.card(x + 12, y + 24, pw - 24, 54, { fill: PALE, stroke: MID, r: 8 });
       const sh = Q.slice(0, Math.ceil(Q.length * k));
-      p.plain(sh.slice(0, 13), x + 22, y + 41, INK, 17);
-      p.plain(sh.slice(14), x + 22, y + 63, INK, 17);
+      p.plain(sh.slice(0, 13), x + 22, y + 41, INK, script);
+      p.plain(sh.slice(14), x + 22, y + 63, INK, script);
       if (u > 2 && u < 5.3)
         for (let i = 0; i < 3; i++) p.dot(x + 26 + i * 13, y + 98 + 3 * Math.sin(p.t * 7 + i), 3.4, GRN);
       if (u > 5.3) {
         p.card(x + 12, y + 88, pw - 24, 54, { fill: GRN, stroke: DEEP, r: 8 });
-        p.plain("आपकी अगली EMI", x + 22, y + 105, "#fff", 17);
-        p.plain("5 तारीख को है", x + 22, y + 127, "#fff", 17);
+        p.plain("आपकी अगली EMI", x + 22, y + 105, "#fff", script);
+        p.plain("5 तारीख को है", x + 22, y + 127, "#fff", script);
       }
       const X0 = x + pw + 12,
         X2 = w - 46,

@@ -10,11 +10,11 @@ const FIGURES = { vault: createVault, support: createSupport, loan: createLoan, 
 
 /**
  * Internal work as plain rows. Hovering a row (or focusing its name) slides
- * its animation in beside the text; touch screens open it with a tap. The
- * visibility rules live in globals.css under `.archive-row`.
+ * its animation in beside the text; touch screens open it with a tap, one at a
+ * time, with the first already open. The visibility rules live in globals.css under `.archive-row`.
  */
 export default function Archive() {
-  const [open, setOpen] = useState<string | null>(null);
+  const [open, setOpen] = useState<string | null>(archive.items[0].figure);
 
   return (
     <section id="archive" aria-labelledby="archive-title" className="sheet flex flex-col gap-[30px]">
@@ -44,9 +44,11 @@ export default function Archive() {
             </div>
             <span className="archive-hint mono" aria-hidden="true">
               <svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor">
-                <path d="M1 1L11 7L1 13Z" />
+                <path className="when-shut" d="M1 1L11 7L1 13Z" />
+                <path className="when-open" d="M1 2h3.4v10H1zM7.6 2H11v10H7.6z" />
               </svg>
-              play
+              <span className="when-shut">play</span>
+              <span className="when-open">close</span>
             </span>
             <span id={`archive-${item.figure}`} className="sr-only">
               Animation: {item.alt}

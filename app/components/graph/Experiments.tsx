@@ -19,12 +19,9 @@ export default function Experiments() {
         const shot = p.screens?.[0];
         const flip = i % 2 === 1;
         return (
-          <article
-            key={p.slug}
-            className={`flex flex-wrap items-center gap-x-20 gap-y-10 ${flip ? "flex-row-reverse" : "flex-row"}`}
-          >
+          <article key={p.slug} className="grid items-center gap-x-10 gap-y-7 md:grid-cols-2 lg:gap-x-20">
             {shot && (
-              <div className="min-w-0 flex-[1_1_440px] pb-6 pr-4 [perspective:1400px] max-sm:basis-full">
+              <div className={`min-w-0 pb-4 pr-3 [perspective:1400px] lg:pb-6 lg:pr-4 ${flip ? "md:order-last" : ""}`}>
                 <TLink
                   href={`/work/${p.slug}`}
                   aria-label={`${p.title} case study`}
@@ -40,9 +37,9 @@ export default function Experiments() {
                 </TLink>
               </div>
             )}
-            <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-5 max-sm:basis-full">
+            <div className="flex min-w-0 flex-col gap-4 lg:gap-5">
               <div>
-                <h3 className="text-[34px] font-semibold leading-[44px] tracking-[-0.02em] text-[var(--fg)]">
+                <h3 className="text-[30px] font-semibold leading-[38px] lg:text-[34px] lg:leading-[44px] tracking-[-0.02em] text-[var(--fg)]">
                   {p.title}
                 </h3>
                 <p className="text-[19px] leading-7 text-[var(--green)]">{brief.subtitle}</p>
@@ -56,17 +53,17 @@ export default function Experiments() {
                 {brief.after}
               </p>
               <p className="mono text-sm font-medium text-[var(--green)]">{brief.tech}</p>
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+              <div className="run-keys">
                 {p.live && (
                   <a href={p.live} target="_blank" rel="noopener noreferrer" className="key key--raised">
                     See it live
                   </a>
                 )}
-                <TLink href={`/work/${p.slug}`} className="key key--bare !px-2">
+                <TLink href={`/work/${p.slug}`} className="key key--bare">
                   Case study
                 </TLink>
                 {p.github && (
-                  <a href={p.github} target="_blank" rel="noopener noreferrer" className="key key--bare !px-2">
+                  <a href={p.github} target="_blank" rel="noopener noreferrer" className="key key--bare">
                     Source code
                   </a>
                 )}

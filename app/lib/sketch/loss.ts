@@ -39,7 +39,7 @@ export function createLoss(): Figure {
 
   return {
     draw(p: Pen, f: Frame) {
-      const s = Math.min(p.w / 7.4, p.h / 5.5),
+      const s = Math.min(p.w / 8.2, p.h / 5.5),
         P = cam(0.65 + f.yaw + (f.still ? 0 : p.t * 0.1), 0.62 + f.pitch, s, p.w / 2, p.h * 0.6),
         n = 17,
         R = 2.3,

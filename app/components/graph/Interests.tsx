@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { interests } from "../../lib/content";
 import { Lap } from "../../lib/sketch/lap";
 import CodeHeading from "./CodeHeading";
@@ -13,6 +13,19 @@ export default function Interests() {
   const playing = useSyncExternalStore(lap.playing.subscribe, lap.playing.get, () => true);
   const item = interests[selected];
   const built = "built" in item ? item.built : null;
+  const chips = useRef<HTMLDivElement>(null);
+
+  // On phones the chips are one sliding row; keep the current one in view without moving the page
+  useEffect(() => {
+    const row = chips.current;
+    const chip = row?.children[selected] as HTMLElement | undefined;
+    if (!row || !chip) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    row.scrollTo({
+      left: chip.offsetLeft - (row.clientWidth - chip.clientWidth) / 2,
+      behavior: still ? "instant" : "smooth",
+    });
+  }, [selected]);
 
   return (
     <section
@@ -21,24 +34,22 @@ export default function Interests() {
       className="sheet flex flex-col gap-[30px] overflow-hidden"
     >
       <CodeHeading id="interests-title" subject="interests" call=".lap()" />
-      <div className="flex flex-wrap items-center gap-x-[50px] gap-y-[30px]">
-        <div className="min-w-0 flex-[1.45_1_440px] max-sm:basis-full">
-          <SketchCanvas
-            make={lap.circuit}
-            drag
-            label={`A circuit with ${interests.length} numbered turns, one per interest, and a racing car driving to the current one`}
-            className="h-[clamp(210px,28vw,390px)] cursor-pointer"
-          />
-        </div>
-        <div className="flex min-w-0 flex-[1_1_300px] flex-col gap-4 max-sm:basis-full">
+      <div className="lap">
+        <SketchCanvas
+          make={lap.circuit}
+          drag
+          label={`A circuit with ${interests.length} numbered turns, one per interest, and a racing car driving to the current one`}
+          className="h-[52vw] cursor-pointer [grid-area:track] md:h-[clamp(210px,28vw,390px)]"
+        />
+        <div className="flex min-w-0 flex-col gap-4 [grid-area:text]">
           <div aria-live={playing ? "off" : "polite"} className="flex flex-col gap-2.5">
             <p className="mono text-[15px] font-medium text-[var(--green)]">
               turn {selected + 1} of {interests.length}
             </p>
-            <h3 className="text-[38px] font-semibold leading-[46px] tracking-[-0.02em] text-[var(--fg)]">
+            <h3 className="text-[34px] font-semibold leading-[42px] lg:text-[38px] lg:leading-[46px] tracking-[-0.02em] text-[var(--fg)]">
               {item.label}
             </h3>
-            <p className="min-h-28 text-lg leading-7">
+            <p className="min-h-[140px] text-lg leading-7 md:min-h-28">
               {item.text}
               <span className="block">
                 <span className="mono text-[15px] font-medium text-[var(--green)]">
@@ -48,7 +59,7 @@ export default function Interests() {
               </span>
             </p>
           </div>
-          <div className="flex flex-wrap gap-3.5">
+          <div className="lap-keys">
             <button type="button" className="key key--raised" onClick={lap.back}>
               Back
             </button>
@@ -66,26 +77,26 @@ export default function Interests() {
             </button>
           </div>
         </div>
-      </div>
-      <div className="mx-[calc(-1*var(--sheet-pad))]">
-        <SketchCanvas
-          make={lap.reel}
-          label="A moving carousel of animated drawings, one per interest"
-          className="h-[340px] cursor-grab"
-        />
-      </div>
-      <div role="group" aria-label="Jump to an interest" className="flex flex-wrap justify-center gap-2.5">
-        {interests.map((x, i) => (
-          <button
-            key={x.label}
-            type="button"
-            className="chip-key"
-            aria-pressed={i === selected}
-            onClick={() => lap.go(i)}
-          >
-            {x.label}
-          </button>
-        ))}
+        <div className="mx-[calc(-1*var(--sheet-pad))] [grid-area:reel]">
+          <SketchCanvas
+            make={lap.reel}
+            label="A moving carousel of animated drawings, one per interest"
+            className="h-[310px] cursor-grab md:h-[340px]"
+          />
+        </div>
+        <div ref={chips} role="group" aria-label="Jump to an interest" className="lap-chips">
+          {interests.map((x, i) => (
+            <button
+              key={x.label}
+              type="button"
+              className="chip-key"
+              aria-pressed={i === selected}
+              onClick={() => lap.go(i)}
+            >
+              {x.label}
+            </button>
+          ))}
+        </div>
       </div>
     </section>
   );

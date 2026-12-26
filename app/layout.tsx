@@ -56,6 +56,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: "#1e6b46",
   colorScheme: "light",
+  // Lets the phone tab bar sit clear of the home indicator
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
