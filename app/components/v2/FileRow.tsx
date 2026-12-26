@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import type { Project } from "../../lib/content";
 import ProjectCover from "../ui/ProjectCover";
 
@@ -49,9 +50,13 @@ export default function FileRow({
           className={`file-tab ${i === active ? "is-active" : ""}`}
           onClick={() => onChange(i)}
         >
-          {/* Always the project's own mark on black, not a shrunk screenshot. */}
+          {/* The app's dashboard, or the project's own mark when it has no screens. */}
           <span className="file-tab-cover">
-            <ProjectCover project={p} art className="h-full w-full" />
+            {p.screens ? (
+              <Image src={p.screens[0].src} alt="" fill sizes="96px" className="object-cover object-top" />
+            ) : (
+              <ProjectCover project={p} art className="h-full w-full" />
+            )}
           </span>
           <span className="file-tab-body">
             <span className="file-tab-num">

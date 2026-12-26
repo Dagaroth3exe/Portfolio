@@ -8,6 +8,7 @@ import { projects } from "../../lib/content";
 import { TLink } from "../../components/Transition";
 import ProjectCover from "../../components/ui/ProjectCover";
 import ProjectName from "../../components/ui/ProjectName";
+import ScreenCarousel from "../../components/ui/ScreenCarousel";
 import ScrubVideo from "../../components/ui/ScrubVideo";
 import { accentBg, accentText } from "../../lib/accent";
 import Magnetic from "../../components/ui/Magnetic";
@@ -15,6 +16,7 @@ import Magnetic from "../../components/ui/Magnetic";
 export default function CaseStudy({ index }: { index: number }) {
   const p = projects[index];
   const next = projects[(index + 1) % projects.length];
+  const cover = p.screens?.[0];
   const root = useRef<HTMLElement>(null);
   useReveals(root, [p.slug]);
 
@@ -25,13 +27,14 @@ export default function CaseStudy({ index }: { index: number }) {
         clipPath: "polygon(0 0, 120% 0, 100% 100%, -20% 100%)", duration: 1.4, ease: "power4.inOut", delay: 0.4,
       });
       gsap.fromTo(".cs-cover-inner", { scale: 1.25 }, { scale: 1, duration: 2, ease: "power3.out", delay: 0.4 });
-      gsap.to(".cs-cover-inner", {
+      // A dashboard is shown whole, so only the generated artwork drifts inside its frame
+      if (!cover) gsap.to(".cs-cover-inner", {
         yPercent: 12, ease: "none",
         scrollTrigger: { trigger: ".cs-cover", start: "top top", end: "bottom top", scrub: true },
       });
     });
     return () => mm.revert();
-  }, [p.slug]);
+  }, [p.slug, cover]);
 
   return (
     <main id="main" ref={root} style={{ ["--accent" as string]: p.accent }}>
@@ -76,11 +79,19 @@ export default function CaseStudy({ index }: { index: number }) {
       </section>
 
       <div className="wrap">
-        <div className="cs-cover relative overflow-hidden aspect-[16/9] lg:aspect-[21/9]">
-          <div className="cs-cover-inner absolute inset-[-8%]">
-            <ProjectCover project={p} art className="w-full h-full" />
+        {cover ? (
+          <div className="cs-cover relative overflow-hidden aspect-[16/10] border border-[var(--line-strong)]">
+            <div className="cs-cover-inner absolute inset-0">
+              <Image src={cover.src} alt={cover.alt} fill preload sizes="(min-width: 1600px) 1500px, 100vw" className="object-cover object-top" />
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="cs-cover relative overflow-hidden aspect-[16/9] lg:aspect-[21/9]">
+            <div className="cs-cover-inner absolute inset-[-8%]">
+              <ProjectCover project={p} art className="w-full h-full" />
+            </div>
+          </div>
+        )}
       </div>
 
       {p.metrics && (
@@ -123,7 +134,17 @@ export default function CaseStudy({ index }: { index: number }) {
         </div>
       </section>
 
-      {p.video ? (
+      {p.screens ? (
+        <section data-pose="case" className="section pt-0" aria-labelledby="cs-screen">
+          <div className="wrap">
+            <p className="label" style={accentText(p)} data-reveal>In use</p>
+            <h2 id="cs-screen" className="display text-6xl mt-3" data-split="lines">The interface</h2>
+            <div className="mt-10">
+              <ScreenCarousel key={p.slug} title={p.title} screens={p.screens} video={p.video} />
+            </div>
+          </div>
+        </section>
+      ) : p.video ? (
         <section data-pose="case" className="section pt-0" aria-labelledby="cs-screen">
           <div className="wrap">
             <p className="label" style={accentText(p)} data-reveal>In use</p>

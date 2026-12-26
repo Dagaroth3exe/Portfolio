@@ -132,6 +132,9 @@ export type ProjectVideo = {
   cardPosition?: string;
 };
 
+/** One screenshot of the running app, 1440×900, in /public. */
+export type ProjectScreen = { src: string; label: string; alt: string };
+
 export type Project = {
   slug: string;
   number: string;
@@ -169,6 +172,8 @@ export type Project = {
   video?: ProjectVideo;
   /** Real screenshot (in /public). Used as the card cover and shown in full on the case study. */
   image?: { src: string; alt: string; width: number; height: number; caption?: string };
+  /** Every screen of the app, for the case study carousel. The first is the dashboard, used as the title image. */
+  screens?: ProjectScreen[];
 };
 
 export const projects: Project[] = [
@@ -216,6 +221,12 @@ export const projects: Project[] = [
       height: 800,
       caption: "Live standings, pixel-art driver cards, and a start-lights reaction game.",
     },
+    screens: [
+      { src: "/work/screens/f1netuned-home.webp", label: "Dashboard", alt: "The 8-bit Motorsports home page: the next race drawn as a pixel-art island circuit, with a driver card and standings below." },
+      { src: "/work/screens/f1netuned-drivers.webp", label: "The grid", alt: "Pixel-art cards for every driver on the 2026 grid, with titles, wins and podiums." },
+      { src: "/work/screens/f1netuned-tracks.webp", label: "Tracks & calendar", alt: "The season calendar, with the next race and its circuit drawn as an 8-bit island." },
+      { src: "/work/screens/f1netuned-liveries.webp", label: "Liveries", alt: "A library of famous car liveries drawn in pixel art." },
+    ],
   },
   {
     slug: "leftover-logic",
@@ -251,6 +262,13 @@ export const projects: Project[] = [
       caption: "Pick what's in the fridge; three kitchens suggest a dish each.",
       cardPosition: "left top",
     },
+    screens: [
+      { src: "/work/screens/leftover-home.webp", label: "Home", alt: "The home screen asking what's left in your fridge, beside the Indian, Italian and Chinese kitchens." },
+      { src: "/work/screens/leftover-fridge.webp", label: "Fridge door", alt: "Eggs, onion, tomato and potato added to the fridge door, ready to cook up three dishes." },
+      { src: "/work/screens/leftover-cooking.webp", label: "Cooking", alt: "Ingredients dropping into a pot while the three kitchens work on their dishes." },
+      { src: "/work/screens/leftover-dishes.webp", label: "Three dishes", alt: "The results: one Indian, one Italian and one Chinese dish made from the same leftovers." },
+      { src: "/work/screens/leftover-recipe.webp", label: "Recipe", alt: "The Aloo Anda Curry recipe with its ingredients and a six-step method." },
+    ],
   },
   {
     slug: "opusday",
@@ -295,6 +313,13 @@ export const projects: Project[] = [
       height: 715,
       caption: "Type a plain-language message into the AI command bar — it decides whether it's a task, a note or a timer.",
     },
+    screens: [
+      { src: "/work/screens/opusday-home.webp", label: "Dashboard", alt: "The Opusday dashboard: the AI command bar, four stat cards, today's tasks and the week ahead." },
+      { src: "/work/screens/opusday-notes.webp", label: "Notes", alt: "The notes list beside an open note, with the AI Summarize button." },
+      { src: "/work/screens/opusday-tasks.webp", label: "Tasks", alt: "The task list grouped by status and filterable by priority, beside an open task." },
+      { src: "/work/screens/opusday-focus.webp", label: "Focus", alt: "The focus timer set to 25 minutes, with session and break lengths." },
+      { src: "/work/screens/opusday-alerts.webp", label: "Alerts", alt: "Alerts for tasks due today, a finished focus session and the daily summary." },
+    ],
   },
 ];
 
