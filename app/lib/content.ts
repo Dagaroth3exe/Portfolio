@@ -706,7 +706,7 @@ export const engineLab = {
   title: "Play with a V8 engine",
   intro:
     "Drag to look round it. Rev it, slow it down or pull it apart. It turns slower than the r/min says, or it would be a blur.",
-  sound: "That is a real Mustang GT500, recorded by VacekH.",
+  sound: "Real Mustang V8s, recorded by VacekH (GT500) and lmbubec (idle).",
   strokes: [
     { name: "Intake.", text: "Sucks in air and fuel.", color: "#8ce0a8" },
     { name: "Compression.", text: "Valves shut, squeeze.", color: "#5fbf80" },

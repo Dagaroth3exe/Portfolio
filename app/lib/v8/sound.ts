@@ -1,36 +1,37 @@
 import { clamp } from "../sketch/core";
 
 /**
- * Real recordings of a Mustang GT500 by VacekH (Freesound 205501, 205508 and 205511), and a Mustang starter motor by
- * lmbubec (119449), all CC0. One file holds a loop for each engine speed, on and off the throttle, then single bangs
- * and the starter. Times are in seconds.
+ * Real recordings, all CC0: a Mustang GT500 by VacekH (Freesound 205501, 205508 and 205511), and the steady idle and
+ * starter motor of an earlier Mustang V8 by lmbubec (119449). One file holds a loop for each engine speed, on and off
+ * the throttle, then single bangs and the starter. The short GT500 takes were cut into single engine cycles, levelled
+ * and shuffled into longer loops, because a loop under a second is heard as a pulse. Times are in seconds.
  */
-const FILE = "/audio/mustang-gt500.flac";
+const FILE = "/audio/mustang-v8.flac";
 const LOOPS = [
-  { on: true, rpm: 900, from: 0.04, to: 0.840063 },
-  { on: true, rpm: 1300, from: 0.880062, to: 1.618562 },
-  { on: true, rpm: 1700, from: 1.658562, to: 2.435094 },
-  { on: true, rpm: 2100, from: 2.475094, to: 3.218125 },
-  { on: true, rpm: 2600, from: 3.258125, to: 3.996625 },
-  { on: true, rpm: 3100, from: 4.036625, to: 4.772281 },
-  { on: true, rpm: 3600, from: 4.812281, to: 5.545844 },
-  { on: true, rpm: 4400, from: 5.585844, to: 6.349719 },
-  { on: false, rpm: 900, from: 6.389719, to: 7.189781 },
-  { on: false, rpm: 1300, from: 7.229781, to: 7.968281 },
-  { on: false, rpm: 1700, from: 8.008281, to: 8.784812 },
-  { on: false, rpm: 2100, from: 8.824813, to: 9.567844 },
-  { on: false, rpm: 2600, from: 9.607844, to: 10.346344 },
-  { on: false, rpm: 3100, from: 10.386344, to: 11.122 },
-  { on: false, rpm: 3600, from: 11.162, to: 11.895563 },
-  { on: false, rpm: 4400, from: 11.935562, to: 12.699438 },
+  { on: true, rpm: 715, from: 0.04, to: 6.753667, level: 1 },
+  { on: true, rpm: 1300, from: 6.793667, to: 10.116917, level: 1 },
+  { on: true, rpm: 1700, from: 10.156917, to: 13.545417, level: 1 },
+  { on: true, rpm: 2100, from: 13.585417, to: 16.043125, level: 1 },
+  { on: true, rpm: 2600, from: 16.083125, to: 18.575542, level: 1 },
+  { on: true, rpm: 3100, from: 18.615542, to: 21.093542, level: 1 },
+  { on: true, rpm: 3600, from: 21.133542, to: 23.600958, level: 1 },
+  { on: true, rpm: 4400, from: 23.640958, to: 26.123542, level: 1 },
+  { on: false, rpm: 715, from: 0.04, to: 6.753667, level: 0.65 },
+  { on: false, rpm: 1300, from: 26.163542, to: 29.486792, level: 1 },
+  { on: false, rpm: 1700, from: 29.526792, to: 32.915292, level: 1 },
+  { on: false, rpm: 2100, from: 32.955292, to: 35.413, level: 1 },
+  { on: false, rpm: 2600, from: 35.453, to: 37.945417, level: 1 },
+  { on: false, rpm: 3100, from: 37.985417, to: 40.463417, level: 1 },
+  { on: false, rpm: 3600, from: 40.503417, to: 42.970833, level: 1 },
+  { on: false, rpm: 4400, from: 43.010833, to: 45.493417, level: 1 },
 ];
 const BANGS = [
-  { from: 12.719437, for: 0.17 },
-  { from: 12.909437, for: 0.17 },
-  { from: 13.099438, for: 0.17 },
-  { from: 13.289438, for: 0.17 },
+  { from: 45.513417, for: 0.17 },
+  { from: 45.703417, for: 0.17 },
+  { from: 45.893417, for: 0.17 },
+  { from: 46.083417, for: 0.17 },
 ];
-const STARTER = { from: 13.479437, for: 1.15 };
+const STARTER = { from: 46.273417, for: 1.15 };
 const SPEEDS = LOOPS.filter((l) => l.on).map((l) => l.rpm);
 
 /** Below this many r/min the ear picks out single bangs, so they are played one by one. */
@@ -44,7 +45,7 @@ export function fetchSound() {
   return file;
 }
 
-type Voice = { rpm: number; on: boolean; source: AudioBufferSourceNode; gain: GainNode };
+type Voice = { rpm: number; on: boolean; level: number; source: AudioBufferSourceNode; gain: GainNode };
 
 /**
  * The engine's voice, driven by the drawing. Up to speed it blends the two recorded loops nearest the crank's speed and
@@ -60,8 +61,13 @@ export class EngineSound {
   private closed = false;
 
   constructor() {
+    // Only there to catch peaks: the default settings pump audibly on deep bass
+    this.out.threshold.value = -8;
+    this.out.ratio.value = 4;
+    this.out.attack.value = 0.004;
+    this.out.release.value = 0.12;
     const master = this.ctx.createGain();
-    master.gain.value = 1.6;
+    master.gain.value = 1.5;
     this.out.connect(master).connect(this.ctx.destination);
     void this.ctx.resume();
     this.load().catch(() => {
@@ -78,7 +84,7 @@ export class EngineSound {
     this.buffer = buffer;
     // Every loop starts on the same crank position and is bent to the same speed, so neighbours stay in step
     const at = this.ctx.currentTime + 0.05;
-    this.voices = LOOPS.map(({ on, rpm, from, to }) => {
+    this.voices = LOOPS.map(({ on, rpm, from, to, level }) => {
       const source = this.ctx.createBufferSource();
       const gain = this.ctx.createGain();
       source.buffer = buffer;
@@ -88,7 +94,7 @@ export class EngineSound {
       gain.gain.value = 0;
       source.connect(gain).connect(this.out);
       source.start(at, from);
-      return { rpm, on, source, gain };
+      return { rpm, on, level, source, gain };
     });
   }
 
@@ -98,16 +104,18 @@ export class EngineSound {
     const now = this.ctx.currentTime;
     const level = audible && !this.singles ? 0.55 + 0.45 * load : 0;
     // Real engines never hold a speed perfectly
-    const speed = Math.max(300, revs) * (1 + 0.006 * Math.sin(now * 2.3) + 0.004 * Math.sin(now * 5.1));
+    const speed = Math.max(300, revs) * (1 + 0.0015 * Math.sin(now * 2.3) + 0.001 * Math.sin(now * 5.1));
     const above = SPEEDS.findIndex((rpm) => rpm >= speed);
     const hi = above < 0 ? SPEEDS.length - 1 : above;
     const lo = Math.max(0, above < 0 ? hi : hi - 1);
-    const k = hi === lo ? 1 : clamp(Math.log(speed / SPEEDS[lo]) / Math.log(SPEEDS[hi] / SPEEDS[lo]), 0, 1);
+    // Two recordings at once blur into a wobble, so stay on one and change over quickly half-way
+    const between = Math.log(speed / SPEEDS[lo]) / Math.log(SPEEDS[hi] / SPEEDS[lo]);
+    const k = hi === lo ? 1 : clamp((between - 0.5) / 0.25 + 0.5, 0, 1);
     for (const v of this.voices) {
       const near = v.rpm === SPEEDS[hi] ? Math.sqrt(k) : v.rpm === SPEEDS[lo] ? Math.sqrt(1 - k) : 0;
       const pull = v.on ? Math.sqrt(load) : Math.sqrt(1 - load);
       v.source.playbackRate.setTargetAtTime(speed / v.rpm, now, 0.03);
-      v.gain.gain.setTargetAtTime(near * pull * level, now, 0.05);
+      v.gain.gain.setTargetAtTime(near * pull * level * v.level, now, 0.05);
     }
   }
 

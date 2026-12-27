@@ -148,9 +148,6 @@ export default function EngineLab() {
       setUi(controls.current);
     }
 
-    // People come here to press things, and Sound is one of them
-    const early = setTimeout(fetchSound, 2500);
-
     let raf = 0;
     let last = 0;
     let clock = 0;
@@ -301,7 +298,6 @@ export default function EngineLab() {
     el.addEventListener("pointercancel", onUp);
     return () => {
       cancelAnimationFrame(raf);
-      clearTimeout(early);
       el.removeEventListener("pointerdown", onDown);
       el.removeEventListener("pointermove", onMove);
       el.removeEventListener("pointerup", onUp);
@@ -381,9 +377,11 @@ export default function EngineLab() {
               <Chip on={ui.slow} press={() => change({ slow: !ui.slow })}>
                 Slow motion
               </Chip>
-              <Chip on={ui.sound} press={toggleSound}>
-                Sound
-              </Chip>
+              <span className="contents" onPointerEnter={fetchSound} onFocus={fetchSound}>
+                <Chip on={ui.sound} press={toggleSound}>
+                  Sound
+                </Chip>
+              </span>
               <Chip on={ui.apart} press={takeApart}>
                 Take it apart
               </Chip>
