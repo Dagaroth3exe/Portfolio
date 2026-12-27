@@ -37,8 +37,9 @@ export default function CaseStudy({ index }: { index: number }) {
   }, [p.slug, cover]);
 
   return (
-    <main id="main" ref={root} style={{ ["--accent" as string]: p.accent }}>
-      <section data-pose="case" className="relative pt-[calc(var(--nav-h)+4rem)] pb-16">
+    <main id="main" ref={root} className="column pb-20" style={{ ["--accent" as string]: p.accent }}>
+      <div className="sheet !px-0">
+      <section data-pose="case" className="relative pb-16 pt-4">
         <div className="wrap">
           <div className="flex flex-wrap items-center gap-4 label" data-reveal>
             <TLink href="/#work" className="text-[var(--muted)] link-underline">← All work</TLink>
@@ -46,7 +47,7 @@ export default function CaseStudy({ index }: { index: number }) {
             <span style={accentText(p)}>Case {p.number} / {String(projects.length).padStart(2, "0")}</span>
           </div>
 
-          <h1 className="display text-[clamp(4.5rem,15vw,15rem)] mt-10" data-split="lines"><ProjectName project={p} /></h1>
+          <h1 className="display text-[clamp(2.9rem,8.4vw,7.5rem)] [overflow-wrap:anywhere] mt-10" data-split="lines"><ProjectName project={p} /></h1>
           {p.context && (
             <p className="label text-[var(--muted)] mt-4" data-reveal>
               {p.context}
@@ -111,7 +112,7 @@ export default function CaseStudy({ index }: { index: number }) {
         <div className="wrap grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4">
             <p className="label" style={accentText(p)} data-reveal>01 — The brief</p>
-            <h2 id="cs-brief" className="display text-6xl mt-3" data-split="lines">The problem</h2>
+            <h2 id="cs-brief" className="display text-4xl md:text-5xl mt-3" data-split="lines">The problem</h2>
           </div>
           <p className="lede lg:col-span-7 lg:col-start-6" data-reveal>{p.challenge}</p>
         </div>
@@ -121,7 +122,7 @@ export default function CaseStudy({ index }: { index: number }) {
         <div className="wrap grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4">
             <p className="label" style={accentText(p)} data-reveal>02 — The build</p>
-            <h2 id="cs-build" className="display text-6xl mt-3" data-split="lines">How it&apos;s made</h2>
+            <h2 id="cs-build" className="display text-4xl md:text-5xl mt-3" data-split="lines">How it&apos;s made</h2>
           </div>
           <ol className="lg:col-span-7 lg:col-start-6 border-t border-[var(--line-strong)]">
             {p.build.map((b, i) => (
@@ -138,7 +139,7 @@ export default function CaseStudy({ index }: { index: number }) {
         <section data-pose="case" className="section pt-0" aria-labelledby="cs-screen">
           <div className="wrap">
             <p className="label" style={accentText(p)} data-reveal>In use</p>
-            <h2 id="cs-screen" className="display text-6xl mt-3" data-split="lines">The interface</h2>
+            <h2 id="cs-screen" className="display text-4xl md:text-5xl mt-3" data-split="lines">The interface</h2>
             <div className="mt-10">
               <ScreenCarousel key={p.slug} title={p.title} screens={p.screens} video={p.video} />
             </div>
@@ -148,7 +149,7 @@ export default function CaseStudy({ index }: { index: number }) {
         <section data-pose="case" className="section pt-0" aria-labelledby="cs-screen">
           <div className="wrap">
             <p className="label" style={accentText(p)} data-reveal>In use</p>
-            <h2 id="cs-screen" className="display text-6xl mt-3" data-split="lines">The interface</h2>
+            <h2 id="cs-screen" className="display text-4xl md:text-5xl mt-3" data-split="lines">The interface</h2>
             <div className="mt-10">
               <ScrubVideo video={p.video} accent={accentBg(p)} />
             </div>
@@ -158,7 +159,7 @@ export default function CaseStudy({ index }: { index: number }) {
         <section className="section pt-0" aria-labelledby="cs-screen">
           <div className="wrap">
             <p className="label" style={accentText(p)} data-reveal>In use</p>
-            <h2 id="cs-screen" className="display text-6xl mt-3" data-split="lines">The interface</h2>
+            <h2 id="cs-screen" className="display text-4xl md:text-5xl mt-3" data-split="lines">The interface</h2>
             <figure className="mt-10" data-reveal>
               <div className="border border-[var(--line-strong)] overflow-hidden bg-[#18181b]">
                 <Image
@@ -182,7 +183,7 @@ export default function CaseStudy({ index }: { index: number }) {
         <div className="wrap grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4">
             <p className="label" style={accentText(p)} data-reveal>03 — Feature set</p>
-            <h2 id="cs-features" className="display text-6xl mt-3" data-split="lines">On the car</h2>
+            <h2 id="cs-features" className="display text-4xl md:text-5xl mt-3" data-split="lines">On the car</h2>
           </div>
           <ul className="lg:col-span-7 lg:col-start-6 grid sm:grid-cols-2 gap-px bg-[var(--line)] border border-[var(--line)]">
             {p.features.map((f, i) => (
@@ -218,14 +219,15 @@ export default function CaseStudy({ index }: { index: number }) {
 
       {/* Next project — a big directional sweep into the next case */}
       <section data-pose="next" className="relative border-t border-[var(--line-strong)]">
-        <TLink href={`/work/${next.slug}`} className="group block wrap py-24 lg:py-36">
+        <TLink href={`/work/${next.slug}`} className="group block wrap pb-10 pt-16 lg:pt-20">
           <p className="label text-[var(--muted)]">Next case — {next.number}</p>
-          <p className="display text-[clamp(3.6rem,9vw,9.5rem)] mt-4 max-w-[60%] max-lg:max-w-none transition-[color,transform] duration-700 ease-[var(--ease-out)] group-hover:translate-x-6 group-hover:text-[var(--accent-next)]" style={{ ["--accent-next" as string]: next.accent }}>
+          <p className="display text-[clamp(2.4rem,6.4vw,5.75rem)] mt-4 transition-[color,transform] duration-700 ease-[var(--ease-out)] group-hover:translate-x-6 group-hover:text-[var(--green)]">
             <ProjectName project={next} /> <span className="inline-block transition-transform duration-700 group-hover:translate-x-4" aria-hidden="true">→</span>
           </p>
           <p className="text-[var(--muted)] max-w-xl mt-4">{next.subtitle}</p>
         </TLink>
       </section>
+      </div>
     </main>
   );
 }

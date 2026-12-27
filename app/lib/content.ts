@@ -492,3 +492,235 @@ export const contact = {
   howItStarts:
     "An email with what you're building and what's slowing it down. No forms, no rate card. I'll reply with questions, then a plan.",
 };
+
+/* =========================================================
+   HOME PAGE: the graph-paper layout.
+   Short versions of the copy above, written for that page.
+   ========================================================= */
+
+/** The form at the top of the sheet. */
+export const sheetFields: [string, string][] = [
+  ["name", `"${person.name}"`],
+  ["roll_no", "3"],
+  ["subject", '"AI Engineering"'],
+  ["lab", '"Noida, IN"'],
+];
+
+export const scaleNote = ["x: 1 cm = 1 idea", "y: 1 cm = 1 chai"];
+
+export const aim = {
+  title: "Build AI that actually ships.",
+  text: "On-premise LLM agents, multilingual voice pipelines and computer vision, from evaluation sets and benchmarks to QA and production.",
+  caption: "Gradient descent, live. It sometimes gets stuck in the wrong valley. Same.",
+};
+
+/** One turn of the lap each. `figure` picks the drawing in lib/sketch/lap.ts; no `built` means purely off the clock. */
+export const interests = [
+  {
+    figure: "race",
+    label: "Motorsport",
+    text: "Race weekends are where I study systems under pressure.",
+    built: "8-bit Motorsports: a fine-tuned F1 model inside a pixel-art site.",
+  },
+  {
+    figure: "engine",
+    label: "Cars & engines",
+    text: "Suck, squeeze, bang, blow. Four cylinders, firing order 1-3-4-2.",
+  },
+  { figure: "japan", label: "Japan", text: "Torii gates, mountains and the tide." },
+  {
+    figure: "evals",
+    label: "Evals",
+    text: "If it isn’t measured, it isn’t better.",
+    built: "VaultAI: 96% to 99% on a 99-command eval set.",
+  },
+  {
+    figure: "motion",
+    label: "Motion design",
+    text: "Motion is information.",
+    built: "Listening Room: a turntable animation built for Opusday.",
+  },
+  {
+    figure: "torus",
+    label: "WebGL toys",
+    text: "Small useless 3D things.",
+    built: "Listening Room: a full 3D turntable built for Opusday.",
+  },
+  {
+    figure: "automations",
+    label: "Automations",
+    text: "The boring part should run itself.",
+    built: "Support chatbot: an n8n loop where Gemini grades the answers.",
+  },
+  {
+    figure: "agent",
+    label: "AI agents",
+    text: "Think, call a tool, check, repeat.",
+    built: "VaultAI: finds, moves and shares files by voice or text.",
+  },
+] as const satisfies { figure: string; label: string; text: string; built?: string }[];
+
+/** Home-page versions of `projects`, keyed by slug. */
+export const experiments: Record<string, { subtitle: string; before: string; after: string; tech: string }> = {
+  f1netuned: {
+    subtitle: "A fine-tuned F1 trivia model behind a pixel-art site",
+    before: "a 1.5B model that guessed F1 history, confidently and wrongly.",
+    after:
+      "LoRA fine-tuning plus hybrid retrieval, so answers come from data. Live standings and a start-lights game on top.",
+    tech: "Qwen2.5-1.5B, LoRA / QLoRA, FastAPI, Docker",
+  },
+  "leftover-logic": {
+    subtitle: "An AI smart pantry",
+    before: "leftovers go to waste because deciding what to cook takes effort.",
+    after: "stick what you have on the fridge door, and three kitchens suggest a dish each.",
+    tech: "React, Vite, Tailwind CSS, AI API",
+  },
+  opusday: {
+    subtitle: "Notes, tasks and focus, run by one AI command bar",
+    before: "every note, task and timer needed its own tab and its own form.",
+    after:
+      "one typed message becomes a task, a note or a timer, and anything unclear gets flagged instead of guessed.",
+    tech: "Next.js, React 19, Supabase, Firebase Auth, Groq",
+  },
+};
+
+/** Home-page versions of `projectArchive`. `figure` picks the hover animation in lib/sketch/archive.ts. */
+export const archive = {
+  intro: "Internal work from my internship at DJT Corporations & Investments, 2026. Open a project to see it work.",
+  items: [
+    {
+      figure: "vault",
+      title: "VaultAI",
+      text: "Say it in English, Hindi or Hinglish, and the vault does it. 99% command accuracy on a 99-command eval set.",
+      tech: "Qwen3-4B via Ollama, faster-whisper, Piper / Kokoro, FastAPI, DGX Spark",
+      alt: "A spoken command becomes a tool call, a confirmation card, then a file leaving a vault",
+    },
+    {
+      figure: "support",
+      title: "Customer support chatbot",
+      text: "Refunds, cancellations and returns resolved end to end. Policy, not the LLM, decides every money move.",
+      tech: "LangGraph, FastAPI, MongoDB, Postgres, Redis, Docker",
+      alt: "A customer message goes from an LLM to a policy gate, which routes it to deny, human, verify or approve",
+    },
+    {
+      figure: "loan",
+      title: "Microfinance chatbot",
+      text: "Loan and EMI answers in everyday Hindi, from live records.",
+      tech: "IndicConformer, Qwen 2.5, FastAPI, MongoDB, Docker",
+      alt: "A Hindi question on a phone is checked against the login session, looked up in records and answered",
+    },
+    {
+      figure: "face",
+      title: "Face attendance",
+      text: "Bad light, blur and extra faces are caught before anyone is marked present.",
+      tech: "InsightFace (Antelope v2), Python, GPU",
+      alt: "A camera frame is checked for light and blur, then the main face is picked and marked present",
+    },
+    {
+      figure: "soup",
+      title: "Model soups",
+      text: "Weight-averaged fine-tunes matched the best single run, with no extra inference cost.",
+      tech: "Fine-tuning, Ollama, evaluation harness",
+      alt: "Three fine-tuned models drop into a pot, are averaged and come out as one",
+    },
+  ],
+} as const;
+
+/** Drawn to scale: `from` and `to` are inclusive months. Newest first. */
+export const timeline = {
+  from: "2023-08",
+  to: "2026-12",
+  items: [
+    {
+      title: "AI Intern",
+      meta: "DJT Corporations & Investments, Sep to Oct 2026",
+      text: "On-premise AI across language, voice and vision, from prototype to QA and production.",
+      from: "2026-09",
+      to: "2026-10",
+      fill: "#e2685b",
+    },
+    {
+      title: "Full Stack App Developer",
+      meta: "First Feather, freelance, Jun to Aug 2025",
+      text: "A React Native app for tree planting, with live events and leaderboards.",
+      from: "2025-06",
+      to: "2025-08",
+      fill: "#a9ddb2",
+    },
+    {
+      title: "GenAI Research and Web Developer",
+      meta: "Blurock Ionic, May 2024 to Jan 2025",
+      text: "Built an order management UI, and used GenAI to catch usability issues early.",
+      from: "2024-05",
+      to: "2025-01",
+      fill: "#7cc795",
+    },
+    {
+      title: "BCA, BIT Mesra (Noida campus)",
+      meta: "Aug 2023 to May 2026",
+      from: "2023-08",
+      to: "2026-05",
+      fill: "#1c7a43",
+    },
+  ] as { title: string; meta: string; text?: string; from: string; to: string; fill: string }[],
+};
+
+export const apparatus: { group: string; items: string[] }[] = [
+  {
+    group: "LLMs and agents",
+    items: [
+      "Ollama (Qwen3-4B, Qwen 2.5)",
+      "Gemini",
+      "Tool calling",
+      "Hybrid intent + LLM",
+      "Prompt engineering",
+      "Claude Code",
+    ],
+  },
+  {
+    group: "Voice and vision",
+    items: ["faster-whisper", "AI4Bharat IndicConformer", "Piper / Kokoro TTS", "Wake-word detection", "InsightFace"],
+  },
+  {
+    group: "Model R&D",
+    items: ["Fine-tuning", "Model soups", "Eval sets and benchmarks", "LLM-graded QA", "Load testing, pytest"],
+  },
+  { group: "Backend", items: ["Python", "FastAPI", "MongoDB", "Docker", "NVIDIA DGX Spark", "n8n and Make"] },
+  { group: "Frontend", items: ["React.js", "Next.js", "React Native", "TypeScript", "Tailwind CSS"] },
+];
+
+export const precautions = [
+  "If it isn’t measured, it isn’t better. Every model change ships with a benchmark.",
+  "The LLM proposes. Policy decides. Nothing touches money unsupervised.",
+  "Keep fallbacks, retries and time limits within reach at all times.",
+  "Avoid parallax error. Read this page with your eye normal to the screen.",
+];
+
+export const viva: { q: string; a: string }[] = [
+  {
+    q: "What do you actually do?",
+    a: "I build LLM agents that call tools and voice assistants that work in Hindi, Hinglish and English, and run them on-premise with evals and fallbacks so they hold up in production.",
+  },
+  {
+    q: "What’s a model soup?",
+    a: "Several fine-tuned versions of the same model, combined by averaging their weights instead of picking just one.",
+  },
+  {
+    q: "How do you know your AI works?",
+    a: "I measure it. VaultAI has a 99-command eval set, a speech benchmark, 574 automated tests and a load test.",
+  },
+  {
+    q: "What are you looking for?",
+    a: "AI engineering roles, full-time or freelance: agents, voice, vision, or bringing AI into a product you already have.",
+  },
+];
+
+export const closing = {
+  title: "Got work AI should be doing?",
+  text: "Send an email with what you’re building and what’s slowing it down. No forms, no rate card. I’ll reply with questions, then a plan.",
+  photo: {
+    src: "/avatar.jpg",
+    alt: `${person.name} smiling in round glasses, giving two thumbs up`,
+    caption: "Result: positive.",
+  },
+};
