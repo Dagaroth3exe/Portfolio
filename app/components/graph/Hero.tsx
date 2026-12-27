@@ -9,9 +9,9 @@ import SketchCanvas from "./SketchCanvas";
 
 const NO_POINTS: number[][] = [];
 
-/** The name plotted straight on the mat, then the aim on the first sheet. */
+/** The first name plotted straight on the mat, then the aim on the first sheet. */
 export default function Hero() {
-  const [plot] = useState(() => new NamePlot([person.first.toUpperCase(), person.last.toUpperCase()]));
+  const [plot] = useState(() => new NamePlot(person.first.toUpperCase()));
   const count = useSyncExternalStore(plot.points.subscribe, plot.points.get, () => NO_POINTS).length;
   const hint =
     count === 0
@@ -40,10 +40,10 @@ export default function Hero() {
         <div className="relative">
           <SketchCanvas
             make={plot.figure}
-            label={`${person.name}, drawn as three-dimensional block letters on the graph squares`}
-            className="-ml-5 h-[59vw] md:h-[clamp(150px,39vw,530px)] !w-[calc(100%+40px)] max-w-none cursor-crosshair"
+            label={`${person.first}, drawn as three-dimensional block letters on the graph squares`}
+            className="-ml-5 h-[calc(17vw+36px)] sm:h-[min(15vw+108px,330px)] !w-[calc(100%+40px)] max-w-none cursor-crosshair"
           />
-          <p className="mono w-max rounded max-md:hidden border-[1.5px] border-white bg-[var(--mat)] px-4 py-3 text-[15px] font-medium leading-[25px] text-white absolute right-0 top-[calc(100%+10px)] min-[1280px]:top-9">
+          <p className="mono w-max rounded max-md:hidden border-[1.5px] border-white bg-[var(--mat)] px-4 py-3 text-[15px] font-medium leading-[25px] text-white absolute right-0 top-[calc(100%+10px)]">
             <span className="block text-[var(--mat-muted)]"># scale</span>
             {scaleNote.map((line) => (
               <span key={line} className="block">
@@ -52,7 +52,7 @@ export default function Hero() {
             ))}
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-x-[18px] gap-y-2.5 pt-2.5 md:max-[1279px]:min-h-[122px] md:max-[1279px]:pr-[200px] md:max-[1279px]:content-center">
+        <div className="flex flex-wrap items-center gap-x-[18px] gap-y-2.5 pt-2.5 md:min-h-[122px] md:content-center md:pr-[200px]">
           <p className="mono font-medium leading-[30px] text-white" aria-live="polite">
             {hint}
           </p>

@@ -179,13 +179,13 @@ const area = (q: V2[]) =>
 /**
  * The name as block letters snapped to the page's graph squares. Their depth
  * follows the pointer, and clicking plots points that get a real
- * least-squares line. Both words must only use letters in GLYPHS.
+ * least-squares line. The word must only use letters in GLYPHS.
  */
 export class NamePlot {
   readonly points = new Store<V2[]>([]);
   private size = [0, 0];
 
-  constructor(private words: string[]) {}
+  constructor(private word: string) {}
 
   add = (x: number, y: number) => this.points.set([...this.points.get(), [x, y]].slice(-40));
   addRandom = () => this.add(this.size[0] * (0.06 + 0.88 * Math.random()), this.size[1] * (0.1 + 0.7 * Math.random()));
@@ -199,14 +199,11 @@ export class NamePlot {
         this.size = [p.w, p.h];
         // The canvas bleeds 20px past the column on each side so the depth is never clipped
         const w = p.w - 40;
-        const units = Math.max(...this.words.map((s) => [...s].reduce((n, ch) => n + GLYPHS[ch].w + 1, -1)));
+        const units = [...this.word].reduce((n, ch) => n + GLYPHS[ch].w + 1, -1);
         let u = w / (units + 1.6);
         u = u >= 20 ? Math.floor(u / 5) * 5 : Math.floor(u * 2) / 2;
-        const big = u > 15;
-        // Too small to sit on the printed squares anyway, so stretch the letters to fill the space
-        const v = u >= 20 ? u : clamp((p.h - 46) / 15.2, u, 1.7 * u);
         const ox = f.snap[0] + 20;
-        const oy = f.snap[1] + (big ? 40 : 16);
+        const oy = f.snap[1] + (u >= 20 ? 40 : u + 6);
 
         const goal = f.pointer
           ? [clamp(((w / 2 - f.pointer[0]) / w) * 3, -0.55, 1.1), clamp(((p.h / 2 - f.pointer[1]) / p.h) * 2.4, -1, 1)]
@@ -215,16 +212,14 @@ export class NamePlot {
         const grow = 1 - (1 - clamp((f.age - 1) / 0.7, 0, 1)) ** 3;
         const D = [depth[0] * u * grow, depth[1] * u * grow];
 
-        this.words.forEach((word, row) => {
-          let x = 0;
-          [...word].forEach((ch, i) => {
-            drawLetter(p, ch, ox + x * u, oy + row * v * 8, u, v, D, f.age - row * 0.15, i, row);
-            x += GLYPHS[ch].w + 1;
-          });
+        let x = 0;
+        [...this.word].forEach((ch, i) => {
+          drawLetter(p, ch, ox + x * u, oy, u, D, f.age, i);
+          x += GLYPHS[ch].w + 1;
         });
 
         if (u >= 20) {
-          const y = oy + u * 14 + 34;
+          const y = oy + u * 6 + 34;
           p.arrow(ox, y, ox + units * u, y, "#fff", 1.4);
           p.line(ox, y - 6, ox, y + 6, "#fff", 1.4);
           p.halo = MAT;
@@ -244,24 +239,13 @@ export class NamePlot {
   };
 }
 
-function drawLetter(
-  p: Pen,
-  ch: string,
-  X: number,
-  Y: number,
-  u: number,
-  v: number,
-  D: V2,
-  age: number,
-  i: number,
-  row: number,
-) {
+function drawLetter(p: Pen, ch: string, X: number, Y: number, u: number, D: V2, age: number, i: number) {
   const c = p.c;
   const big = u > 15;
   const glyph = GLYPHS[ch];
   const outline = clamp((age - i * 0.07) / 0.7, 0, 1);
   const loops = glyph.loops.map((loop, n) => {
-    const q = loop.map((a) => [X + a[0] * u, Y + a[1] * v]);
+    const q = loop.map((a) => [X + a[0] * u, Y + a[1] * u]);
     return area(q) > 0 === (n === 0) ? q : q.reverse();
   });
   p.amp = 0.5;
@@ -287,17 +271,17 @@ function drawLetter(
     c.fillStyle = "#f7f9f3";
     c.fill("evenodd");
     // Pencil shading rises from the baseline
-    const shade = clamp((age - 1.7 - i * 0.09 - row * 0.15) / 0.8, 0, 1);
+    const shade = clamp((age - 1.7 - i * 0.09) / 0.8, 0, 1);
     if (shade) {
       c.save();
       c.clip("evenodd");
       c.beginPath();
-      c.rect(X - 2, Y + 6 * v * (1 - shade) - 2, glyph.w * u + 4, 6 * v * shade + 4);
+      c.rect(X - 2, Y + 6 * u * (1 - shade) - 2, glyph.w * u + 4, 6 * u * shade + 4);
       c.clip();
       p.hatch(
         [
           [X, Y],
-          [X + glyph.w * u, Y + 6 * v],
+          [X + glyph.w * u, Y + 6 * u],
         ],
         "rgba(30,107,70,.34)",
         big ? 6 : 3.5,
