@@ -1,41 +1,51 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Sans_Devanagari, Kalam } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Mat from "./components/graph/Mat";
 import SiteNav from "./components/graph/SiteNav";
 import SmoothScroll from "./components/SmoothScroll";
 import { TransitionProvider } from "./components/Transition";
 
-const body = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+// The font files live in the repo, so a build never has to download them from Google
+const body = localFont({
+  src: [
+    { path: "./fonts/ibm-plex-sans-latin-400-normal.woff2", weight: "400" },
+    { path: "./fonts/ibm-plex-sans-latin-500-normal.woff2", weight: "500" },
+    { path: "./fonts/ibm-plex-sans-latin-600-normal.woff2", weight: "600" },
+  ],
   variable: "--ff-body",
   display: "swap",
 });
 
-const mono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const mono = localFont({
+  src: [
+    { path: "./fonts/ibm-plex-mono-latin-400-normal.woff2", weight: "400" },
+    { path: "./fonts/ibm-plex-mono-latin-500-normal.woff2", weight: "500" },
+    { path: "./fonts/ibm-plex-mono-latin-600-normal.woff2", weight: "600" },
+  ],
   variable: "--ff-mono",
   display: "swap",
+  adjustFontFallback: false,
 });
 
 /** Hindi in the voice and microfinance figures. */
-const devanagari = IBM_Plex_Sans_Devanagari({
-  subsets: ["devanagari"],
-  weight: ["500"],
+const devanagari = localFont({
+  src: "./fonts/ibm-plex-sans-devanagari-devanagari-500-normal.woff2",
+  weight: "500",
   variable: "--ff-deva",
   display: "swap",
   preload: false,
+  adjustFontFallback: false,
 });
 
 /** Handwriting, only for the red margin notes. */
-const hand = Kalam({
-  subsets: ["latin"],
-  weight: ["400"],
+const hand = localFont({
+  src: "./fonts/kalam-latin-400-normal.woff2",
+  weight: "400",
   variable: "--ff-hand",
   display: "swap",
   preload: false,
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
