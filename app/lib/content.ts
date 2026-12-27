@@ -525,7 +525,7 @@ export const interests = [
   {
     figure: "engine",
     label: "Cars & engines",
-    text: "Suck, squeeze, bang, blow. Four cylinders, firing order 1-3-4-2.",
+    text: "Suck, squeeze, bang, blow. Eight cylinders, firing order 1-8-4-3-6-5-7-2.",
   },
   { figure: "japan", label: "Japan", text: "Torii gates, mountains and the tide." },
   {

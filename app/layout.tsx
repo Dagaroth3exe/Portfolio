@@ -78,10 +78,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <head>
-        {/* Enable motion pre-states only when JS runs — content is never hidden without it */}
+        {/* Enable motion pre-states only when JS runs — content is never hidden without it. The intro
+            covers the home page once per visit, from the first paint, and never for longer than 15s. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `document.documentElement.classList.add('js-motion')`,
+            __html: `(function(){var c=document.documentElement.classList;c.add('js-motion');try{if(location.pathname==='/'&&!location.hash&&!sessionStorage.getItem('v8')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){c.add('v8-on');setTimeout(function(){c.remove('v8-on')},15000)}}catch(e){}})()`,
           }}
         />
       </head>

@@ -35,6 +35,10 @@ single still frame when the visitor prefers reduced motion.
 
 - **Interests:** edit `interests` in `content.ts`. The lap gets one turn per entry; `figure` picks the
   drawing from `FIGURES` in `lib/sketch/lap.ts`.
+- **The V8:** `lib/v8/` is a small WebGL engine model (`parts.ts` holds the geometry and timing, `render.ts` inks it).
+  It drives the "Cars & engines" card and the intro.
+- **The intro:** `components/graph/Intro.tsx` plays `lib/v8/film.ts` over the home page once per browser session. To see
+  it again, run `sessionStorage.removeItem("v8")` in the console and reload.
 - **Archive:** edit `archive` in `content.ts`; the hover animations are in `lib/sketch/archive.ts`.
 - **The name:** uses the letters in `GLYPHS` in `lib/sketch/name.ts`. Add a glyph to use a new letter.
 

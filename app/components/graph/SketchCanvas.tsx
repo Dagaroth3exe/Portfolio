@@ -46,6 +46,8 @@ export default function SketchCanvas({
     let pitch = 0;
 
     const draw = () => {
+      // Hold everything until the intro has finished, so the name starts drawing when it can be seen
+      if (document.documentElement.classList.contains("v8-on")) return;
       const now = performance.now();
       const still = mq.matches;
       const dt = still ? 0 : Math.min(0.05, (now - last) / 1000);
