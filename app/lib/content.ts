@@ -102,15 +102,36 @@ export const about = {
 export const toolbox: { group: string; items: string[] }[] = [
   {
     group: "LLMs & Agents",
-    items: ["Ollama (Qwen3-4B, Qwen 2.5)", "Gemini", "Tool calling / agents", "Hybrid intent + LLM", "Prompt engineering", "Claude Code"],
+    items: [
+      "Ollama (Qwen3-4B, Qwen 2.5)",
+      "Gemini",
+      "Tool calling / agents",
+      "Hybrid intent + LLM",
+      "Prompt engineering",
+      "Claude Code",
+    ],
   },
   {
     group: "Voice & Vision",
-    items: ["faster-whisper", "AI4Bharat IndicConformer", "Piper / Kokoro TTS", "Wake-word detection", "InsightFace (Antelope v2)", "Blur, lighting & multi-face checks"],
+    items: [
+      "faster-whisper",
+      "AI4Bharat IndicConformer",
+      "Piper / Kokoro TTS",
+      "Wake-word detection",
+      "InsightFace (Antelope v2)",
+      "Blur, lighting & multi-face checks",
+    ],
   },
   {
     group: "Model R&D & Evals",
-    items: ["Fine-tuning", "Model soups", "Eval sets & benchmarks", "LLM-graded QA (Gemini + n8n)", "Load testing", "pytest"],
+    items: [
+      "Fine-tuning",
+      "Model soups",
+      "Eval sets & benchmarks",
+      "LLM-graded QA (Gemini + n8n)",
+      "Load testing",
+      "pytest",
+    ],
   },
   {
     group: "Backend & Deployment",
@@ -186,9 +207,10 @@ export const projects: Project[] = [
     domain: "AI · LLM fine-tuning · Web",
     outcome: "a 1.5B model that answers F1 stats precisely instead of guessing",
     was: "A small open-source model with no reliable memory of Formula 1 history, prone to confidently guessing wrong.",
-    became: "A LoRA-fine-tuned Qwen2.5-1.5B plus a hybrid-retrieval layer, shipped inside a full pixel-art F1 dashboard.",
+    became:
+      "A LoRA-fine-tuned Qwen2.5-1.5B plus a hybrid-retrieval layer, shipped inside a full pixel-art F1 dashboard.",
     summary:
-      "A personal research project: fine-tune a small open model on Formula 1 stats with LoRA/QLoRA, pair it with a hybrid BM25 + embedding retrieval layer, and ship the whole thing as \"8-bit Motorsports\" — a pixel-art site with live standings, driver and team cards, story-driven rivalries and a reaction-time mini-game.",
+      'A personal research project: fine-tune a small open model on Formula 1 stats with LoRA/QLoRA, pair it with a hybrid BM25 + embedding retrieval layer, and ship the whole thing as "8-bit Motorsports" — a pixel-art site with live standings, driver and team cards, story-driven rivalries and a reaction-time mini-game.',
     challenge:
       "A 1.5B model has no reliable recall of niche F1 stats — who won a specific Grand Prix, a driver's career win count — and fills the gap with a confident wrong answer instead of admitting it doesn't know. The fix had to run on a single consumer GPU, answer fast enough for interactive chat, and be checked against real data rather than judged by eye.",
     build: [
@@ -196,7 +218,7 @@ export const projects: Project[] = [
       "Fine-tuned Qwen2.5-1.5B-Instruct with LoRA/QLoRA (4-bit or 8-bit quantisation) through a CLI runner that can mix several datasets into one run or keep training an existing adapter.",
       "A hybrid-retrieval layer (BM25 keyword search plus embedding similarity, merged by reciprocal-rank fusion) feeds numbered facts into the prompt, so answers come from retrieved data instead of the model's memory.",
       "An exact-match evaluation harness runs held-out question/answer pairs through the fine-tuned adapter in batches, reporting accuracy and logging every miss for inspection.",
-      "Shipped as \"8-bit Motorsports\": a FastAPI backend serving live standings, pixel-art driver and constructor cards for every F1 season since 1950, story-mode rivalry pages (Hamilton vs. Verstappen, 2021) and a start-lights reaction-time game.",
+      'Shipped as "8-bit Motorsports": a FastAPI backend serving live standings, pixel-art driver and constructor cards for every F1 season since 1950, story-mode rivalry pages (Hamilton vs. Verstappen, 2021) and a start-lights reaction-time game.',
       "Deployed to Vercel with a scheduled weekly data refresh; the fine-tuned chat assistant runs locally against a GPU, since Vercel has none to host the model, so the public site serves the dashboard and retrieval search without it.",
     ],
     features: [
@@ -209,7 +231,17 @@ export const projects: Project[] = [
       "Start-lights reaction game",
       "Weekly data refresh",
     ],
-    tech: ["Python", "PyTorch", "Transformers", "PEFT (LoRA / QLoRA)", "Qwen2.5-1.5B-Instruct", "FastAPI", "JavaScript", "Docker", "Vercel"],
+    tech: [
+      "Python",
+      "PyTorch",
+      "Transformers",
+      "PEFT (LoRA / QLoRA)",
+      "Qwen2.5-1.5B-Instruct",
+      "FastAPI",
+      "JavaScript",
+      "Docker",
+      "Vercel",
+    ],
     github: "https://github.com/Dagaroth3exe/F1netuned",
     live: "https://8bit-f1.vercel.app",
     video: {
@@ -222,10 +254,26 @@ export const projects: Project[] = [
       caption: "Live standings, pixel-art driver cards, and a start-lights reaction game.",
     },
     screens: [
-      { src: "/work/screens/f1netuned-home.webp", label: "Dashboard", alt: "The 8-bit Motorsports home page: the next race drawn as a pixel-art island circuit, with a driver card and standings below." },
-      { src: "/work/screens/f1netuned-drivers.webp", label: "The grid", alt: "Pixel-art cards for every driver on the 2026 grid, with titles, wins and podiums." },
-      { src: "/work/screens/f1netuned-tracks.webp", label: "Tracks & calendar", alt: "The season calendar, with the next race and its circuit drawn as an 8-bit island." },
-      { src: "/work/screens/f1netuned-liveries.webp", label: "Liveries", alt: "A library of famous car liveries drawn in pixel art." },
+      {
+        src: "/work/screens/f1netuned-home.webp",
+        label: "Dashboard",
+        alt: "The 8-bit Motorsports home page: the next race drawn as a pixel-art island circuit, with a driver card and standings below.",
+      },
+      {
+        src: "/work/screens/f1netuned-drivers.webp",
+        label: "The grid",
+        alt: "Pixel-art cards for every driver on the 2026 grid, with titles, wins and podiums.",
+      },
+      {
+        src: "/work/screens/f1netuned-tracks.webp",
+        label: "Tracks & calendar",
+        alt: "The season calendar, with the next race and its circuit drawn as an 8-bit island.",
+      },
+      {
+        src: "/work/screens/f1netuned-liveries.webp",
+        label: "Liveries",
+        alt: "A library of famous car liveries drawn in pixel art.",
+      },
     ],
   },
   {
@@ -239,8 +287,7 @@ export const projects: Project[] = [
     outcome: "from leftovers to a recipe in a couple of taps",
     was: "Leftovers go to waste because deciding what to cook takes effort.",
     became: "List what's in the fridge, get an AI-generated recipe back.",
-    summary:
-      "Tell it what's left in the fridge; it uses an AI API to generate recipes around those ingredients.",
+    summary: "Tell it what's left in the fridge; it uses an AI API to generate recipes around those ingredients.",
     challenge:
       "Leftovers become waste because figuring out what to cook takes effort. The goal: go from a list of ingredients to a usable recipe in a couple of taps.",
     build: [
@@ -256,18 +303,38 @@ export const projects: Project[] = [
       mp4: "/work/leftover-demo.mp4",
       webm: "/work/leftover-demo.webm",
       poster: "/work/leftover-demo-poster.webp",
-      alt: "Screen recording of Leftover Logic: the \"What's left in your fridge?\" screen beside three animated kitchen cards for Indian, Italian and Chinese dishes.",
+      alt: 'Screen recording of Leftover Logic: the "What\'s left in your fridge?" screen beside three animated kitchen cards for Indian, Italian and Chinese dishes.',
       width: 1600,
       height: 774,
       caption: "Pick what's in the fridge; three kitchens suggest a dish each.",
       cardPosition: "left top",
     },
     screens: [
-      { src: "/work/screens/leftover-home.webp", label: "Home", alt: "The home screen asking what's left in your fridge, beside the Indian, Italian and Chinese kitchens." },
-      { src: "/work/screens/leftover-fridge.webp", label: "Fridge door", alt: "Eggs, onion, tomato and potato added to the fridge door, ready to cook up three dishes." },
-      { src: "/work/screens/leftover-cooking.webp", label: "Cooking", alt: "Ingredients dropping into a pot while the three kitchens work on their dishes." },
-      { src: "/work/screens/leftover-dishes.webp", label: "Three dishes", alt: "The results: one Indian, one Italian and one Chinese dish made from the same leftovers." },
-      { src: "/work/screens/leftover-recipe.webp", label: "Recipe", alt: "The Aloo Anda Curry recipe with its ingredients and a six-step method." },
+      {
+        src: "/work/screens/leftover-home.webp",
+        label: "Home",
+        alt: "The home screen asking what's left in your fridge, beside the Indian, Italian and Chinese kitchens.",
+      },
+      {
+        src: "/work/screens/leftover-fridge.webp",
+        label: "Fridge door",
+        alt: "Eggs, onion, tomato and potato added to the fridge door, ready to cook up three dishes.",
+      },
+      {
+        src: "/work/screens/leftover-cooking.webp",
+        label: "Cooking",
+        alt: "Ingredients dropping into a pot while the three kitchens work on their dishes.",
+      },
+      {
+        src: "/work/screens/leftover-dishes.webp",
+        label: "Three dishes",
+        alt: "The results: one Indian, one Italian and one Chinese dish made from the same leftovers.",
+      },
+      {
+        src: "/work/screens/leftover-recipe.webp",
+        label: "Recipe",
+        alt: "The Aloo Anda Curry recipe with its ingredients and a six-step method.",
+      },
     ],
   },
   {
@@ -281,18 +348,19 @@ export const projects: Project[] = [
     domain: "AI · Web app · PWA",
     outcome: "one typed message becomes a task, a note or a timer action",
     was: "A productivity dashboard (then called Orchestrix) where every note, task or timer start meant picking the right tab and filling in the right form.",
-    became: "Opusday: the same dashboard rebuilt around a single AI command bar, plus note summaries, push reminders and offline install.",
+    became:
+      "Opusday: the same dashboard rebuilt around a single AI command bar, plus note summaries, push reminders and offline install.",
     summary:
       "A rebuild of an earlier productivity dashboard into Opusday: notes, tasks and a Pomodoro focus timer, run through one AI command bar that reads a plain-language message and decides what to create. A second AI pass summarises notes on request, and a push-notification system sends an end-of-day task summary.",
     challenge:
       "The original version removed friction by putting notes, tasks and a timer in one dashboard, but still made you choose the right panel and fill in the right fields for each one. The harder problem was whether a single message box could replace all three of those small decisions — parsing dates, times and priority out of ordinary language, keeping a note's wording exactly as written, and never inventing a task the person didn't ask for.",
     build: [
       "Rebuilt the app on Next.js 16 and React 19, replacing the original auth with Firebase Authentication (httpOnly session cookies, verified server-side; Google/Apple sign-in forced onto a redirect flow after the popup flow proved unreliable in Safari and in-app browsers) and moving application data to Supabase/Postgres.",
-      "Built an AI command bar (Groq's gpt-oss-120b) that reads one typed message and returns structured JSON: tasks with due date/time and priority inferred from phrases like \"tomorrow\" or \"in two hours\", notes with the original wording preserved verbatim, and timer start/pause/break commands — handling several requests in one message and flagging anything unclear instead of guessing.",
+      'Built an AI command bar (Groq\'s gpt-oss-120b) that reads one typed message and returns structured JSON: tasks with due date/time and priority inferred from phrases like "tomorrow" or "in two hours", notes with the original wording preserved verbatim, and timer start/pause/break commands — handling several requests in one message and flagging anything unclear instead of guessing.',
       "Added one-tap AI note summaries: a second Groq call returns a short summary, key points, action items, tags and sentiment, constrained to only what the note itself says.",
       "Built a web-push system (VAPID keys, a service worker) that sends an end-of-day done/pending task summary, pruning dead subscriptions automatically when a push fails.",
       "Shipped as an installable PWA (manifest, icons, iOS splash screens) and deployed to Vercel.",
-      "Also built a full 3D \"Listening Room\": a WebGL turntable (react-three-fiber, GSAP) with crate-to-platter vinyl animation and Spotify-embedded playback, as a focus-break companion. It's currently pulled from the live nav pending rework, but stays in the codebase.",
+      'Also built a full 3D "Listening Room": a WebGL turntable (react-three-fiber, GSAP) with crate-to-platter vinyl animation and Spotify-embedded playback, as a focus-break companion. It\'s currently pulled from the live nav pending rework, but stays in the codebase.',
     ],
     features: [
       "AI command bar (tasks/notes/timer from one message)",
@@ -303,7 +371,19 @@ export const projects: Project[] = [
       "Installable PWA",
       "Google/Apple sign-in",
     ],
-    tech: ["Next.js", "TypeScript", "React 19", "Firebase Auth", "Supabase (Postgres)", "Groq (gpt-oss-120b)", "Web Push", "react-three-fiber", "GSAP", "Tailwind CSS", "shadcn/ui"],
+    tech: [
+      "Next.js",
+      "TypeScript",
+      "React 19",
+      "Firebase Auth",
+      "Supabase (Postgres)",
+      "Groq (gpt-oss-120b)",
+      "Web Push",
+      "react-three-fiber",
+      "GSAP",
+      "Tailwind CSS",
+      "shadcn/ui",
+    ],
     github: "https://github.com/Dagaroth3exe/Orchestrix",
     live: "https://opusday.vercel.app",
     image: {
@@ -311,14 +391,35 @@ export const projects: Project[] = [
       alt: "The Opusday dashboard: the AI command bar, Due today/Open tasks/Notes/Unread alerts stat cards, and today's task and this week's calendar.",
       width: 1248,
       height: 715,
-      caption: "Type a plain-language message into the AI command bar — it decides whether it's a task, a note or a timer.",
+      caption:
+        "Type a plain-language message into the AI command bar — it decides whether it's a task, a note or a timer.",
     },
     screens: [
-      { src: "/work/screens/opusday-home.webp", label: "Dashboard", alt: "The Opusday dashboard: the AI command bar, four stat cards, today's tasks and the week ahead." },
-      { src: "/work/screens/opusday-notes.webp", label: "Notes", alt: "The notes list beside an open note, with the AI Summarize button." },
-      { src: "/work/screens/opusday-tasks.webp", label: "Tasks", alt: "The task list grouped by status and filterable by priority, beside an open task." },
-      { src: "/work/screens/opusday-focus.webp", label: "Focus", alt: "The focus timer set to 25 minutes, with session and break lengths." },
-      { src: "/work/screens/opusday-alerts.webp", label: "Alerts", alt: "Alerts for tasks due today, a finished focus session and the daily summary." },
+      {
+        src: "/work/screens/opusday-home.webp",
+        label: "Dashboard",
+        alt: "The Opusday dashboard: the AI command bar, four stat cards, today's tasks and the week ahead.",
+      },
+      {
+        src: "/work/screens/opusday-notes.webp",
+        label: "Notes",
+        alt: "The notes list beside an open note, with the AI Summarize button.",
+      },
+      {
+        src: "/work/screens/opusday-tasks.webp",
+        label: "Tasks",
+        alt: "The task list grouped by status and filterable by priority, beside an open task.",
+      },
+      {
+        src: "/work/screens/opusday-focus.webp",
+        label: "Focus",
+        alt: "The focus timer set to 25 minutes, with session and break lengths.",
+      },
+      {
+        src: "/work/screens/opusday-alerts.webp",
+        label: "Alerts",
+        alt: "Alerts for tasks due today, a finished focus session and the daily summary.",
+      },
     ],
   },
 ];
@@ -336,16 +437,37 @@ export const projectArchive: ArchiveCompany[] = [
         context: "Internship project · DJT Corporations & Investments · Oct 2026",
         outcome: "say it in English, Hindi or Hinglish, and the vault does it",
         description:
-          "A voice and text assistant inside the company's OTP-protected document vault. Employees type or speak a command in English, Hindi or Hinglish, and it finds, moves, renames, shares or deletes files, all under their own permissions and running fully on company hardware. An agent on a local LLM (Qwen3-4B via Ollama) with tool calling turns everyday language into vault actions, with every action going through the vault's own API as the logged-in user so existing permissions and the audit trail apply unchanged. Confirmation cards show exactly what will change before anything does, and it handles multi-step commands, bulk moves and follow-ups (\"share it with Priya\") with fuzzy matching so typos still work. Voice runs on faster-whisper speech-to-text tuned against a benchmark I wrote (name accuracy 72% → 93%), Piper and Kokoro text-to-speech, and a \"Hey Vault\" wake word processed on our own server. Built to fail safely with time limits, retries, circuit breakers and fallbacks, backed by 574 automated tests including 33 failure drills, and deployed with Docker to QA with the LLM on a shared NVIDIA DGX Spark.",
-        tech: ["Python", "FastAPI", "Ollama (Qwen3-4B)", "faster-whisper", "Piper / Kokoro TTS", "MongoDB", "Docker", "NVIDIA DGX Spark", "pytest"],
+          'A voice and text assistant inside the company\'s OTP-protected document vault. Employees type or speak a command in English, Hindi or Hinglish, and it finds, moves, renames, shares or deletes files, all under their own permissions and running fully on company hardware. An agent on a local LLM (Qwen3-4B via Ollama) with tool calling turns everyday language into vault actions, with every action going through the vault\'s own API as the logged-in user so existing permissions and the audit trail apply unchanged. Confirmation cards show exactly what will change before anything does, and it handles multi-step commands, bulk moves and follow-ups ("share it with Priya") with fuzzy matching so typos still work. Voice runs on faster-whisper speech-to-text tuned against a benchmark I wrote (name accuracy 72% → 93%), Piper and Kokoro text-to-speech, and a "Hey Vault" wake word processed on our own server. Built to fail safely with time limits, retries, circuit breakers and fallbacks, backed by 574 automated tests including 33 failure drills, and deployed with Docker to QA with the LLM on a shared NVIDIA DGX Spark.',
+        tech: [
+          "Python",
+          "FastAPI",
+          "Ollama (Qwen3-4B)",
+          "faster-whisper",
+          "Piper / Kokoro TTS",
+          "MongoDB",
+          "Docker",
+          "NVIDIA DGX Spark",
+          "pytest",
+        ],
       },
       {
         title: "Customer Support Chatbot",
         context: "Internship project · DJT Corporations & Investments · 2026",
-        outcome: "refunds, cancellations and returns resolved end-to-end — with policy, not the LLM, deciding every money move",
+        outcome:
+          "refunds, cancellations and returns resolved end-to-end — with policy, not the LLM, deciding every money move",
         description:
           "An autonomous customer-support agent for an e-commerce/quick-commerce brand that resolves refunds, cancellations, returns and order queries end-to-end. A LangGraph state machine routes every turn through input guardrails (prompt-injection flags, PII redaction) and intent classification (a fast regex classifier first, LLM fallback only when unsure), then on to a safety, action, self-serve or wizard path. The LLM only proposes an action — a deterministic policy engine, not the LLM, adjudicates every money-moving decision on a DENY → HUMAN_REVIEW → NEEDS_VERIFICATION → AUTO_APPROVE ladder, with hard caps on refund amounts, eligibility windows, photo-proof requirements, and safety-intent overrides that always go to a human regardless of what the LLM proposes. A transparent risk/fraud scorer weighs RFM-style loyalty signals against fraud-linkage signals (shared addresses or payment instruments, repeated claims on the same SKU), with hard floors so loyalty can't fully mask abuse. Every human-review verdict auto-creates a pre-filled ticket, and every decision, turn and CSAT score is written to an audit trail independent of whether LLM tracing is enabled. A second, simpler read-only Shop Assistant pipeline handles product Q&A without touching the policy gate at all. Built channel-agnostic (WhatsApp, web, email and voice-style input normalised into one agent core), with an admin panel for live conversation viewing and a KPI engine for containment rate, escalation rate and autonomous-refund value.",
-        tech: ["Python", "FastAPI", "WebSockets", "LangChain / LangGraph", "Claude / Gemini / self-hosted vLLM", "MongoDB", "Postgres", "Redis", "Docker"],
+        tech: [
+          "Python",
+          "FastAPI",
+          "WebSockets",
+          "LangChain / LangGraph",
+          "Claude / Gemini / self-hosted vLLM",
+          "MongoDB",
+          "Postgres",
+          "Redis",
+          "Docker",
+        ],
       },
       {
         title: "Microfinance Chatbot",
@@ -368,7 +490,7 @@ export const projectArchive: ArchiveCompany[] = [
         context: "Internship project · DJT Corporations & Investments · 2026",
         outcome: "weight-averaged fine-tunes matched the best single run, with no extra inference cost",
         description:
-          "Research into \"model soups\" — averaging the weights of several independently fine-tuned variants of an open-source LLM into one model, instead of ensembling or picking a single checkpoint at inference time. Fine-tuned the same base model under multiple configurations (learning rate, data mix and seed), then built uniform and greedy soups from the resulting checkpoints. Evaluated every individual fine-tune against its souped variants on a shared benchmark set, comparing accuracy, answer consistency across prompts and inference cost, to see whether souping could match or beat the best individual fine-tune without the latency or memory overhead of serving multiple models. The results shaped which fine-tuning configurations were worth souping for later local-deployment use cases.",
+          'Research into "model soups" — averaging the weights of several independently fine-tuned variants of an open-source LLM into one model, instead of ensembling or picking a single checkpoint at inference time. Fine-tuned the same base model under multiple configurations (learning rate, data mix and seed), then built uniform and greedy soups from the resulting checkpoints. Evaluated every individual fine-tune against its souped variants on a shared benchmark set, comparing accuracy, answer consistency across prompts and inference cost, to see whether souping could match or beat the best individual fine-tune without the latency or memory overhead of serving multiple models. The results shaped which fine-tuning configurations were worth souping for later local-deployment use cases.',
         tech: ["Python", "Ollama", "Fine-tuning", "Model soups", "Evaluation harness"],
       },
     ],
@@ -404,7 +526,19 @@ export const experience: Stint[] = [
       "Model soups R&D: fine-tuned an open-source model under several configurations to build souped variants for local use cases",
       "Support chatbot: moved an e-commerce bot from intent/regex to a hybrid intent + LLM model, with an n8n QA loop where Gemini grades responses",
     ],
-    stack: ["Python", "FastAPI", "MongoDB", "Docker", "Ollama (Qwen3-4B, Qwen 2.5)", "Gemini", "faster-whisper", "IndicConformer", "Piper / Kokoro TTS", "n8n", "NVIDIA DGX Spark"],
+    stack: [
+      "Python",
+      "FastAPI",
+      "MongoDB",
+      "Docker",
+      "Ollama (Qwen3-4B, Qwen 2.5)",
+      "Gemini",
+      "faster-whisper",
+      "IndicConformer",
+      "Piper / Kokoro TTS",
+      "n8n",
+      "NVIDIA DGX Spark",
+    ],
     explored: ["LLM fine-tuning", "Model soups", "Indic speech models"],
   },
   {
@@ -526,6 +660,7 @@ export const interests = [
     figure: "engine",
     label: "Cars & engines",
     text: "Suck, squeeze, bang, blow. Eight cylinders, firing order 1-8-4-3-6-5-7-2.",
+    link: { href: "/engine", label: "Play with the engine" },
   },
   { figure: "japan", label: "Japan", text: "Torii gates, mountains and the tide." },
   {
@@ -558,7 +693,26 @@ export const interests = [
     text: "Think, call a tool, check, repeat.",
     built: "VaultAI: finds, moves and shares files by voice or text.",
   },
-] as const satisfies { figure: string; label: string; text: string; built?: string }[];
+] as const satisfies {
+  figure: string;
+  label: string;
+  text: string;
+  built?: string;
+  link?: { href: string; label: string };
+}[];
+
+/** The V8 page at /engine. Strokes run in the order they are taught, starting with intake. */
+export const engineLab = {
+  title: "Play with a V8 engine",
+  intro:
+    "Drag to look round it. Rev it, slow it down or pull it apart. It turns slower than the r/min says, or it would be a blur.",
+  strokes: [
+    { name: "Intake.", text: "Sucks in air and fuel.", color: "#8ce0a8" },
+    { name: "Compression.", text: "Valves shut, squeeze.", color: "#5fbf80" },
+    { name: "Power.", text: "Spark, bang, driven down.", color: "#ee6b3a" },
+    { name: "Exhaust.", text: "Pushes the smoke out.", color: "#b39a8f" },
+  ],
+};
 
 /** Home-page versions of `projects`, keyed by slug. */
 export const experiments: Record<string, { subtitle: string; before: string; after: string; tech: string }> = {
@@ -578,8 +732,7 @@ export const experiments: Record<string, { subtitle: string; before: string; aft
   opusday: {
     subtitle: "Notes, tasks and focus, run by one AI command bar",
     before: "every note, task and timer needed its own tab and its own form.",
-    after:
-      "one typed message becomes a task, a note or a timer, and anything unclear gets flagged instead of guessed.",
+    after: "one typed message becomes a task, a note or a timer, and anything unclear gets flagged instead of guessed.",
     tech: "Next.js, React 19, Supabase, Firebase Auth, Groq",
   },
 };

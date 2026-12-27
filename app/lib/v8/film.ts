@@ -15,6 +15,16 @@ const speed = (t: number) =>
           ? lerp(19, 6, seg(t, 4, 4.6))
           : lerp(6, 0, seg(t, 4.6, 5.45));
 
+/** What the engine sounds like it is doing: r/min and throttle. The motion is slowed down, the note is not. */
+export const filmSound = (t: number) => {
+  const pull = clamp((speed(t) - 6) / 13, 0, 1);
+  return {
+    revs: t < 1.55 ? 480 + 110 * speed(t) : lerp(900, 7600, pull) * (1 - seg(t, 4.7, 5.4)),
+    load: pull,
+    on: t > 1.1 && t < 5.35,
+  };
+};
+
 /** Piston one reaches the top of its stroke, filling the screen. */
 const STOP = 5.45;
 export const FILM_LENGTH = 5.6;
@@ -71,7 +81,7 @@ export function sparkMarks(p: Pen, v8: V8, size = 1) {
 }
 
 /** A paper tag at (x, y) pointing at `to`. */
-function tag(p: Pen, words: string, to: V3, x: number, y: number, k: number) {
+export function tag(p: Pen, words: string, to: V3, x: number, y: number, k: number) {
   if (k <= 0) return;
   const c = p.c;
   c.save();

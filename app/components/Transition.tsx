@@ -66,6 +66,8 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
     const el = overlay.current;
     if (!el) return;
     const hash = window.location.hash;
+    // The new page can be longer than the one Lenis last measured, which would cap how far it can go
+    lenis?.resize();
     lenis?.scrollTo(hash || 0, { immediate: true, force: true });
     if (!lenis) {
       if (hash) document.querySelector(hash)?.scrollIntoView();

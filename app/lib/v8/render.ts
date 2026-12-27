@@ -106,8 +106,17 @@ export class V8 {
   private H = 0;
   private slow = 16;
   private frames = 0;
-  constructor(readonly cv: HTMLCanvasElement) {
-    const gl = cv.getContext("webgl2", { alpha: true, antialias: false, premultipliedAlpha: true });
+  /** `keep` holds the last picture, for copying onto another canvas later. */
+  constructor(
+    readonly cv: HTMLCanvasElement,
+    keep = false,
+  ) {
+    const gl = cv.getContext("webgl2", {
+      alpha: true,
+      antialias: false,
+      premultipliedAlpha: true,
+      preserveDrawingBuffer: keep,
+    });
     if (!gl) {
       this.dead = true;
       return;
@@ -448,6 +457,3 @@ export class V8 {
     }
   }
 }
-
-/** Whether this browser can draw it at all. */
-export const canDraw = () => !!document.createElement("canvas").getContext("webgl2");

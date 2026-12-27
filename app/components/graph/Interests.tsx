@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { interests } from "../../lib/content";
 import { Lap } from "../../lib/sketch/lap";
+import { TLink } from "../Transition";
 import CodeHeading from "./CodeHeading";
 import SketchCanvas from "./SketchCanvas";
 
@@ -13,6 +14,7 @@ export default function Interests() {
   const playing = useSyncExternalStore(lap.playing.subscribe, lap.playing.get, () => true);
   const item = interests[selected];
   const built = "built" in item ? item.built : null;
+  const link = "link" in item ? item.link : null;
   const chips = useRef<HTMLDivElement>(null);
 
   // On phones the chips are one sliding row; keep the current one in view without moving the page
@@ -57,6 +59,14 @@ export default function Interests() {
                 </span>{" "}
                 {built ?? "Purely off the clock."}
               </span>
+              {link && (
+                <TLink
+                  href={link.href}
+                  className="mt-1 inline-flex min-h-11 items-center font-medium text-[var(--fg)] underline underline-offset-4"
+                >
+                  {link.label}
+                </TLink>
+              )}
             </p>
           </div>
           <div className="lap-keys">

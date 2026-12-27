@@ -40,7 +40,10 @@ export const pinHeight = (c: Cylinder, phi: number) => {
   return THROW * Math.cos(d) + Math.sqrt(ROD * ROD - (THROW * Math.sin(d)) ** 2);
 };
 /* ---- the parts ---- */
+let built: Record<string, Mesh> | null = null;
+/** Every part as triangles, built once and shared. */
 export function buildParts() {
+  if (built) return built;
   const P: Record<string, Mesh> = {};
   const N = (n: string) => (P[n] = new Mesh());
   {
@@ -465,6 +468,7 @@ export function buildParts() {
     10,
     C.white,
   );
+  built = P;
   return P;
 }
 

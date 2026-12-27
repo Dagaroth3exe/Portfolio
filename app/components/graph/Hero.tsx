@@ -26,7 +26,7 @@ export default function Hero() {
         {person.name}, {person.role}
       </h1>
       <div className="relative z-[2]">
-        <dl className="mono mt-2.5 grid grid-cols-[1.35fr_1fr] gap-x-[18px] gap-y-1.5 font-medium max-md:pt-3 md:gap-x-[30px] min-[1200px]:grid-cols-4">
+        <dl className="mono mt-2.5 md:mt-6 grid grid-cols-[1.35fr_1fr] gap-x-[18px] gap-y-1.5 font-medium max-md:pt-3 md:gap-x-[30px] min-[1200px]:grid-cols-4">
           {sheetFields.map(([k, value]) => (
             <div
               key={k}

@@ -12,7 +12,11 @@ export const useLenis = () => useContext(LenisContext);
 /** Scroll to an element id or y position, smoothly when Lenis is active. */
 export function scrollToTarget(lenis: Lenis | null, target: string | number) {
   if (lenis) {
-    lenis.scrollTo(target, { duration: 1.4, easing: (t) => 1 - Math.pow(1 - t, 4) });
+    lenis.scrollTo(target, {
+      duration: 1.3,
+      // Gentle at both ends, so a jump across the page does not start with a jerk
+      easing: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
+    });
     return;
   }
   if (typeof target === "number") window.scrollTo({ top: target });
@@ -25,7 +29,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
 
   useEffect(() => {
     if (reduced) return;
-    const instance = new Lenis({ lerp: 0.1, wheelMultiplier: 1, touchMultiplier: 1.4 });
+    const instance = new Lenis({ lerp: 0.075, wheelMultiplier: 1, touchMultiplier: 1.4 });
     instance.on("scroll", (l: Lenis) => {
       ScrollTrigger.update();
       sceneStore.velocity = l.velocity;
