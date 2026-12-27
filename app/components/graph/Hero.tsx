@@ -9,7 +9,7 @@ import SketchCanvas from "./SketchCanvas";
 
 const NO_POINTS: number[][] = [];
 
-/** The first name plotted straight on the mat, then the aim on the first sheet. */
+/** The first name plotted, in three scripts, straight on the mat, then the aim on the first sheet. */
 export default function Hero() {
   const [plot] = useState(() => new NamePlot(person.first.toUpperCase()));
   const count = useSyncExternalStore(plot.points.subscribe, plot.points.get, () => NO_POINTS).length;
@@ -40,7 +40,7 @@ export default function Hero() {
         <div className="relative">
           <SketchCanvas
             make={plot.figure}
-            label={`${person.first}, drawn as three-dimensional block letters on the graph squares`}
+            label={`${person.first} in three-dimensional block letters, changing from Hindi to a made-up machine script to English`}
             className="-ml-5 h-[calc(17vw+36px)] sm:h-[min(15vw+108px,330px)] !w-[calc(100%+40px)] max-w-none cursor-crosshair"
           />
           <p className="mono w-max rounded max-md:hidden border-[1.5px] border-white bg-[var(--mat)] px-4 py-3 text-[15px] font-medium leading-[25px] text-white absolute right-0 top-[calc(100%+10px)]">
