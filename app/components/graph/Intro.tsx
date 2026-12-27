@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { Pen, readFonts } from "../../lib/sketch/core";
 import { drawFilm, FILM_LENGTH, filmSound } from "../../lib/v8/film";
 import { V8 } from "../../lib/v8/render";
-import { EngineSound } from "../../lib/v8/sound";
+import { EngineSound, fetchSound } from "../../lib/v8/sound";
 
 /**
  * Plays the V8 over the home page, once per browser session. The inline script
@@ -32,6 +32,7 @@ export default function Intro() {
     let leaving = 0;
     let v8: V8 | null = null;
     let sound: EngineSound | null = null;
+    let cranked = false;
     // Browsers only allow sound after a click, so it cannot simply start by itself
     const unmute = () => {
       if (sound) return;
@@ -86,6 +87,7 @@ export default function Intro() {
       drawFilm(v8, new Pen(ctx, w, h, t, Math.floor(t * 7)));
       const s = filmSound(t);
       sound?.set(s.revs, s.load, s.on);
+      if (sound && s.starter && !cranked) cranked = sound.crank();
       if (start) {
         v8.pace(now - last);
         // A slide show is worse than no intro: if this machine cannot keep up, go straight to the page
@@ -125,7 +127,7 @@ export default function Intro() {
       <div ref={engine} aria-hidden="true" />
       <canvas ref={overlay} aria-hidden="true" />
       <div className="v8-keys">
-        <button ref={listen} type="button" className="key key--raised">
+        <button ref={listen} type="button" className="key key--raised" onPointerEnter={fetchSound} onFocus={fetchSound}>
           Sound on
         </button>
         <button ref={skip} type="button" className="key key--raised">

@@ -19,9 +19,10 @@ const speed = (t: number) =>
 export const filmSound = (t: number) => {
   const pull = clamp((speed(t) - 6) / 13, 0, 1);
   return {
-    revs: t < 1.55 ? 480 + 110 * speed(t) : lerp(900, 7600, pull) * (1 - seg(t, 4.7, 5.4)),
+    revs: lerp(900, 5800, pull) * (1 - seg(t, 4.7, 5.4)),
     load: pull,
-    on: t > 1.1 && t < 5.35,
+    starter: t > 0.45 && t < 0.95,
+    on: t > 1.5 && t < 5.35,
   };
 };
 
@@ -172,7 +173,7 @@ export function drawFilm(v8: V8, p: Pen) {
   const y0 = h - (narrow ? 116 : 52);
   const cell = narrow ? 30 : 38;
   const firing = CYL.find((cyl) => phase(cyl, phi) < 90)?.n;
-  const revs = Math.round(lerp(90, 820, clamp((speed(t) - 6) / 13, 0, 1))) * 10;
+  const revs = Math.round(lerp(90, 580, clamp((speed(t) - 6) / 13, 0, 1))) * 10;
   const plate = (x: number, y: number, pw: number, ph: number, fill: string) =>
     p.poly(
       [

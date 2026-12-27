@@ -7,7 +7,7 @@ import { sparkMarks, tag } from "../../lib/v8/film";
 import { mP, mX, orbit, va, vl } from "../../lib/v8/math";
 import { BL, BR, CYL, ORDER, phase, pinHeight, PINS, THROW } from "../../lib/v8/parts";
 import { V8 } from "../../lib/v8/render";
-import { EngineSound } from "../../lib/v8/sound";
+import { EngineSound, fetchSound } from "../../lib/v8/sound";
 import CodeHeading from "./CodeHeading";
 
 type View = "whole" | "front" | "side" | "top" | number;
@@ -50,7 +50,7 @@ type Controls = typeof START;
 const spinFor = (throttle: number) => lerp(1.6, 17, throttle ** 1.4);
 /** And back again: the r/min that a drawn speed stands for, so the sound follows what is seen. */
 const revsFor = (spin: number) =>
-  spin < 1.6 ? 800 * (spin / 1.6) : lerp(800, 7800, clamp((spin - 1.6) / 15.4, 0, 1) ** (1 / 1.4));
+  spin < 1.6 ? 800 * (spin / 1.6) : lerp(800, 6000, clamp((spin - 1.6) / 15.4, 0, 1) ** (1 / 1.4));
 
 /** The nine named parts and where they are right now. */
 function partTags(phi: number, apart: number): [string, V3][] {
@@ -112,6 +112,11 @@ export default function EngineLab() {
     touched.current = true;
     goal.current = [g[0] + yaw, clamp(g[1] + pitch, -0.35, 1.4), clamp(g[2] * zoom, 4, 22), ...g.slice(3)];
   };
+  const startStop = () => {
+    const { running, sound: loud } = controls.current;
+    if (!running && loud) sound.current?.crank();
+    change({ running: !running });
+  };
   const takeApart = () => {
     look("whole");
     change({ apart: !controls.current.apart });
@@ -142,6 +147,9 @@ export default function EngineLab() {
       controls.current = { ...controls.current, running: false };
       setUi(controls.current);
     }
+
+    // People come here to press things, and Sound is one of them
+    const early = setTimeout(fetchSound, 2500);
 
     let raf = 0;
     let last = 0;
@@ -229,7 +237,7 @@ export default function EngineLab() {
         }
       }
 
-      const turning = s.running ? Math.round(lerp(800, 7800, s.throttle) / 50) * 50 : 0;
+      const turning = s.running ? Math.round(lerp(800, 6000, s.throttle) / 50) * 50 : 0;
       if (turning !== shown && revs.current) {
         shown = turning;
         revs.current.textContent = `${turning} r/min`;
@@ -244,8 +252,7 @@ export default function EngineLab() {
           const began = Math.floor(phase(cyl, phi) / 180);
           if (began === begun[cyl.n]) continue;
           begun[cyl.n] = began;
-          if (began === 0) voice.play("bang", cyl.n, !watching || watching === cyl.n ? 1 : 0.22);
-          else if (watching === cyl.n && began !== 3) voice.play(began === 1 ? "blow" : "suck", cyl.n);
+          if (began === 0) voice.bang(cyl.n, !watching || watching === cyl.n ? 1 : 0.22);
         }
       }
 
@@ -294,6 +301,7 @@ export default function EngineLab() {
     el.addEventListener("pointercancel", onUp);
     return () => {
       cancelAnimationFrame(raf);
+      clearTimeout(early);
       el.removeEventListener("pointerdown", onDown);
       el.removeEventListener("pointermove", onMove);
       el.removeEventListener("pointerup", onUp);
@@ -367,7 +375,7 @@ export default function EngineLab() {
               className="lab-throttle"
             />
             <div className="mt-2 flex flex-wrap gap-2">
-              <button type="button" className="chip-key" onClick={() => change({ running: !ui.running })}>
+              <button type="button" className="chip-key" onClick={startStop}>
                 {ui.running ? "Stop" : "Start"}
               </button>
               <Chip on={ui.slow} press={() => change({ slow: !ui.slow })}>
@@ -380,6 +388,7 @@ export default function EngineLab() {
                 Take it apart
               </Chip>
             </div>
+            {ui.sound && <p className="mt-1.5 text-[15px] leading-[22px]">{engineLab.sound}</p>}
           </div>
 
           <div role="group" aria-labelledby="lab-view">

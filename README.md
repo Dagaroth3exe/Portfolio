@@ -37,7 +37,8 @@ single still frame when the visitor prefers reduced motion.
   drawing from `FIGURES` in `lib/sketch/lap.ts`.
 - **The V8:** `lib/v8/` is a small WebGL engine model (`parts.ts` holds the geometry and timing, `render.ts` inks it).
   It drives the "Cars & engines" card, the intro and the interactive page at `/engine`
-  (`components/graph/EngineLab.tsx`; its words are `engineLab` in `content.ts`).
+  (`components/graph/EngineLab.tsx`; its words are `engineLab` in `content.ts`). Its sound is `public/audio/mustang-gt500.flac`: real CC0 recordings, credited in
+  `lib/v8/sound.ts`, which holds the timings of each piece.
 - **The intro:** `components/graph/Intro.tsx` plays `lib/v8/film.ts` over the home page once per browser session. To see
   it again, run `sessionStorage.removeItem("v8")` in the console and reload.
 - **Archive:** edit `archive` in `content.ts`; the hover animations are in `lib/sketch/archive.ts`.
