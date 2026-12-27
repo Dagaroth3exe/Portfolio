@@ -586,7 +586,7 @@ export const experiments: Record<string, { subtitle: string; before: string; aft
 
 /** Home-page versions of `projectArchive`. `figure` picks the hover animation in lib/sketch/archive.ts. */
 export const archive = {
-  intro: "Internal work from my internship at DJT Corporations & Investments, 2026. Hover or tap a project to see it work.",
+  intro: "Internal work from my internship at DJT Corporations & Investments, 2026. Open a project to see it work.",
   items: [
     {
       figure: "vault",

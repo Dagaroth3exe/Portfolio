@@ -113,7 +113,8 @@ export function createVault(): Figure {
       if (kc > 0) {
         const cw = 146,
           x = w - cw - 14 + (1 - kc) * (cw + 30),
-          y = 16;
+          // Below the spoken line when there is no room beside it
+          y = bw + cw + 36 > w ? 56 : 16;
         p.card(x, y, cw, 78, { e: 4 });
         p.plain(q[2], x + cw / 2, y + 22, INK, 15.5, "center");
         const yes = u > 5;
