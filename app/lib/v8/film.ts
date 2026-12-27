@@ -15,17 +15,6 @@ const speed = (t: number) =>
           ? lerp(19, 6, seg(t, 4, 4.6))
           : lerp(6, 0, seg(t, 4.6, 5.45));
 
-/** What the engine sounds like it is doing: r/min and throttle. The motion is slowed down, the note is not. */
-export const filmSound = (t: number) => {
-  const pull = clamp((speed(t) - 6) / 13, 0, 1);
-  return {
-    revs: lerp(900, 5800, pull) * (1 - seg(t, 4.7, 5.4)),
-    load: pull,
-    starter: t > 0.45 && t < 0.95,
-    on: t > 1.5 && t < 5.35,
-  };
-};
-
 /** Piston one reaches the top of its stroke, filling the screen. */
 const STOP = 5.45;
 export const FILM_LENGTH = 5.6;

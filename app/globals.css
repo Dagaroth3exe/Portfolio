@@ -885,10 +885,10 @@ html.v8-on .v8-intro, .v8-intro.is-leaving {
 html.v8-on, html.v8-on body { overflow: hidden; }
 /* The phone tab bar would otherwise sit above it */
 html.v8-on .dock { visibility: hidden; }
-.v8-keys {
-  position: absolute; display: flex; gap: 14px; right: max(16px, env(safe-area-inset-right)); bottom: max(28px, env(safe-area-inset-bottom));
+.v8-skip {
+  position: absolute; right: max(16px, env(safe-area-inset-right)); bottom: max(28px, env(safe-area-inset-bottom));
 }
-@media (min-width: 768px) { .v8-keys { right: clamp(16px, 6.95vw, 100px); } }
+@media (min-width: 768px) { .v8-skip { right: clamp(16px, 6.95vw, 100px); } }
 
 .column {
   --side: clamp(16px, 6.95vw, 100px);

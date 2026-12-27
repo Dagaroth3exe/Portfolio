@@ -2,9 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import { Pen, readFonts } from "../../lib/sketch/core";
-import { drawFilm, FILM_LENGTH, filmSound } from "../../lib/v8/film";
+import { drawFilm, FILM_LENGTH } from "../../lib/v8/film";
 import { V8 } from "../../lib/v8/render";
-import { EngineSound, fetchSound } from "../../lib/v8/sound";
 
 /**
  * Plays the V8 over the home page, once per browser session. The inline script
@@ -17,7 +16,6 @@ export default function Intro() {
   const engine = useRef<HTMLDivElement>(null);
   const overlay = useRef<HTMLCanvasElement>(null);
   const skip = useRef<HTMLButtonElement>(null);
-  const listen = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const page = document.documentElement;
@@ -31,18 +29,6 @@ export default function Intro() {
     let raf = 0;
     let leaving = 0;
     let v8: V8 | null = null;
-    let sound: EngineSound | null = null;
-    let cranked = false;
-    // Browsers only allow sound after a click, so it cannot simply start by itself
-    const unmute = () => {
-      if (sound) return;
-      sound = new EngineSound();
-      if (listen.current) listen.current.style.visibility = "hidden";
-    };
-    const mute = () => {
-      sound?.close();
-      sound = null;
-    };
 
     const end = () => {
       cancelAnimationFrame(raf);
@@ -52,7 +38,6 @@ export default function Intro() {
       } catch {
         // Storage is blocked: the intro will simply play again next time
       }
-      mute();
       el.classList.add("is-leaving");
       page.classList.remove("v8-on");
       leaving = window.setTimeout(() => {
@@ -85,9 +70,6 @@ export default function Intro() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
       drawFilm(v8, new Pen(ctx, w, h, t, Math.floor(t * 7)));
-      const s = filmSound(t);
-      sound?.set(s.revs, s.load, s.on);
-      if (sound && s.starter && !cranked) cranked = sound.crank();
       if (start) {
         v8.pace(now - last);
         // A slide show is worse than no intro: if this machine cannot keep up, go straight to the page
@@ -101,21 +83,17 @@ export default function Intro() {
     raf = requestAnimationFrame(frame);
 
     const button = skip.current;
-    const ears = listen.current;
     button?.addEventListener("click", end);
-    ears?.addEventListener("click", unmute);
     window.addEventListener("keydown", end);
     window.addEventListener("wheel", end, { passive: true });
     window.addEventListener("touchmove", end, { passive: true });
     return () => {
       cancelAnimationFrame(raf);
       clearTimeout(leaving);
-      mute();
       el.classList.remove("is-leaving");
       v8?.dispose();
       canvas.remove();
       button?.removeEventListener("click", end);
-      ears?.removeEventListener("click", unmute);
       window.removeEventListener("keydown", end);
       window.removeEventListener("wheel", end);
       window.removeEventListener("touchmove", end);
@@ -126,14 +104,9 @@ export default function Intro() {
     <div ref={root} className="v8-intro">
       <div ref={engine} aria-hidden="true" />
       <canvas ref={overlay} aria-hidden="true" />
-      <div className="v8-keys">
-        <button ref={listen} type="button" className="key key--raised" onPointerEnter={fetchSound} onFocus={fetchSound}>
-          Sound on
-        </button>
-        <button ref={skip} type="button" className="key key--raised">
-          Skip intro
-        </button>
-      </div>
+      <button ref={skip} type="button" className="key key--raised v8-skip">
+        Skip intro
+      </button>
     </div>
   );
 }

@@ -125,10 +125,9 @@ export class EngineSound {
       this.shot(BANGS[cylinder % BANGS.length], volume, cylinder % 2 ? -0.45 : 0.45, 0.94 + 0.015 * cylinder);
   }
 
-  /** The starter motor turning the engine over. False while the recording is still loading. */
+  /** The starter motor turning the engine over. */
   crank() {
     this.shot(STARTER, 1, 0, 1);
-    return !!this.buffer;
   }
 
   private shot(part: { from: number; for: number }, volume: number, pan: number, rate: number) {
